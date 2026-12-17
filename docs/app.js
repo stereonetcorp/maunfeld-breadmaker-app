@@ -8,6 +8,16 @@ const closeShoppingBtn = document.getElementById('close-shopping');
 const clearShoppingBtn = document.getElementById('clear-shopping');
 const copyShoppingBtn = document.getElementById('copy-shopping');
 
+// --- СТОП-ЛИСТ (Базовые продукты, которые обычно есть дома) ---
+const PANTRY_ITEMS = [
+    'вода',
+    'соль',
+    'сахар',
+    'дрожжи',
+    'масло подсолнечное',
+    'масло растительное'
+];
+
 // --- ШРИФТ ---
 let scale = parseFloat(localStorage.getItem('fontScale')) || 1;
 
@@ -80,10 +90,22 @@ function addRecipeToShopping(recipe) {
         .map(line => line.trim())
         .filter(Boolean);
 
+    let skippedCount = 0;
+
     lines.forEach(line => {
         const parts = line.split(':');
         const name = parts.shift().trim();
         const amount = parts.join(':').trim();
+
+        // ПРОВЕРКА НА СТОП-ЛИСТ
+        const isPantryItem = PANTRY_ITEMS.some(pantry => 
+            name.toLowerCase().includes(pantry.toLowerCase())
+        );
+
+        if (isPantryItem) {
+            skippedCount++;
+            return; // Пропускаем базовый продукт
+        }
 
         const existing = shoppingList.find(
             item => item.name.toLowerCase() === name.toLowerCase()
@@ -112,6 +134,12 @@ function addRecipeToShopping(recipe) {
 
     saveShopping();
     renderRecipes();
+    
+    // Небольшое уведомление (анимация), если что-то пропустили
+    if (skippedCount > 0) {
+        cartBtn.style.transform = 'scale(1.2)';
+        setTimeout(() => cartBtn.style.transform = 'scale(1)', 200);
+    }
 }
 
 function removeShoppingItem(index) {
