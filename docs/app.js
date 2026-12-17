@@ -8,9 +8,7 @@ const closeShoppingBtn = document.getElementById('close-shopping');
 const clearShoppingBtn = document.getElementById('clear-shopping');
 const copyShoppingBtn = document.getElementById('copy-shopping');
 
-// --- СТОП-ЛИСТ ---
-// Эти продукты не добавляются в список покупок.
-// Слово "масло" уберет любое масло: сливочное, растительное, подсолнечное и т.д.
+// --- СТОП-ЛИСТ ДЛЯ СПИСКА ПОКУПОК ---
 const PANTRY_ITEMS = [
     'вода',
     'соль',
@@ -47,9 +45,11 @@ document.getElementById('reset').onclick = () => {
 
 applyScale();
 
-// --- СПИСОК ПОКУПОК ---
+// --- ДАННЫЕ ---
 let shoppingList = [];
 let addedRecipes = [];
+let favorites = [];
+let currentFilter = 'all';
 
 try {
     shoppingList = JSON.parse(localStorage.getItem('shoppingList')) || [];
@@ -63,30 +63,28 @@ try {
     addedRecipes = [];
 }
 
-// --- ИЗБРАННОЕ ---
-let favorites = [];
-
 try {
     favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 } catch (e) {
     favorites = [];
 }
 
-let currentFilter = 'all';
+function categoryLabel(category) {
+    const labels = {
+        instruction: 'По инструкции',
+        home: 'Домашние',
+        expert: 'Экспертные (БЖУ)',
+        guide: 'Справка'
+    };
 
-function saveFavorites() {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
+    return labels[category] || category || 'Раздел';
 }
 
-function toggleFavorite(title) {
-    if (favorites.includes(title)) {
-        favorites = favorites.filter(item => item !== title);
-    } else {
-        favorites.push(title);
-    }
-
-    saveFavorites();
-    renderRecipes();
+// --- СПИСОК ПОКУПОК ---
+function saveShopping() {
+    localStorage.setItem('shoppingList', JSON.stringify(shoppingList));
+    localStorage.setItem('addedRecipes', JSON.stringify(addedRecipes));
+    renderShopping();
 }
 
 function cleanupAddedRecipes() {
@@ -94,16 +92,13 @@ function cleanupAddedRecipes() {
     addedRecipes = addedRecipes.filter(title => usedRecipes.has(title));
 }
 
-// Автоматически удаляем из сохраненного списка покупок воду, соль, сахар, дрожжи и любое масло
 function removePantryFromShopping() {
     const cleaned = shoppingList.filter(item => {
         const name = (item.name || '').toLowerCase();
 
-        const isPantry = PANTRY_ITEMS.some(pantry =>
+        return !PANTRY_ITEMS.some(pantry =>
             name.includes(pantry.toLowerCase())
         );
-
-        return !isPantry;
     });
 
     if (cleaned.length !== shoppingList.length) {
@@ -115,12 +110,6 @@ function removePantryFromShopping() {
 }
 
 removePantryFromShopping();
-
-function saveShopping() {
-    localStorage.setItem('shoppingList', JSON.stringify(shoppingList));
-    localStorage.setItem('addedRecipes', JSON.stringify(addedRecipes));
-    renderShopping();
-}
 
 function openShopping() {
     shoppingPanel.hidden = false;
@@ -168,7 +157,7 @@ function addRecipeToShopping(recipe) {
             }
         } else {
             shoppingList.push({
-                name: name,
+                name,
                 amounts: amount ? [amount] : [],
                 recipes: [recipe.title]
             });
@@ -183,7 +172,7 @@ function addRecipeToShopping(recipe) {
     renderRecipes();
 
     if (skippedCount > 0) {
-        cartBtn.style.transform = 'scale(1.2)';
+        cartBtn.style.transform = 'scale(1.15)';
         setTimeout(() => cartBtn.style.transform = 'scale(1)', 200);
     }
 }
@@ -268,7 +257,23 @@ function renderShopping() {
     });
 }
 
-// --- РЕЦЕПТЫ ---
+// --- ИЗБРАННОЕ ---
+function saveFavorites() {
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+}
+
+function toggleFavorite(title) {
+    if (favorites.includes(title)) {
+        favorites = favorites.filter(item => item !== title);
+    } else {
+        favorites.push(title);
+    }
+
+    saveFavorites();
+    renderRecipes();
+}
+
+// --- РЕНДЕР ---
 function renderRecipes() {
     recipeList.innerHTML = '';
 
@@ -285,7 +290,7 @@ function renderRecipes() {
 
     if (!filtered.length) {
         if (currentFilter === 'favorite') {
-            recipeList.innerHTML = '<div class="empty">Пока нет избранных рецептов. Нажми «☆ В избранное» на любом рецепте.</div>';
+            recipeList.innerHTML = '<div class="empty">Пока нет избранных материалов. Нажми «☆ В избранное» на любом рецепте или разделе.</div>';
         } else {
             recipeList.innerHTML = '<div class="empty">Ничего не найдено.</div>';
         }
@@ -294,49 +299,84 @@ function renderRecipes() {
     }
 
     filtered.forEach(recipe => {
+        const category = recipe.category || 'instruction';
+        const isInfo = recipe.type === 'info';
+        const canAddToCart = !isInfo && (recipe.ingredients || '').trim().length > 0;
+
+        const formattedIngredients = escapeHtml(recipe.ingredients || '').replace(/\n/g, '<br>');
+        const formattedInfo = escapeHtml(recipe.info || '').replace(/\n/g, '<br>');
+
+        let bodyHtml = '';
+
+        if (isInfo) {
+            bodyHtml = `<div class="info-text">${formattedInfo}</div>`;
+        } else if ((recipe.ingredients || '').trim()) {
+            bodyHtml = `
+                <div class="ingredients">
+                    <strong>Ингредиенты:</strong><br>
+                    ${formattedIngredients}
+                </div>
+            `;
+        } else {
+            bodyHtml = '<div class="info-text">Это режим хлебопечки, отдельный рецепт не требуется.</div>';
+        }
+
+        const noteHtml = recipe.note
+            ? `<div class="note">💡 ${escapeHtml(recipe.note)}</div>`
+            : '';
+
+        const macrosHtml = recipe.macros
+            ? `<div class="macros">📊 <b>КБЖУ примерно на 100 г:</b> ${escapeHtml(recipe.macros)}</div>`
+            : '';
+
+        const programHtml = recipe.program && category !== 'guide'
+            ? `<p class="program">⚙️ ${escapeHtml(recipe.program)}</p>`
+            : '';
+
+        const isFavorite = favorites.includes(recipe.title);
+        const inList = addedRecipes.includes(recipe.title);
+
         const card = document.createElement('div');
         card.className = 'recipe-card';
 
-        const formattedIngredients = (recipe.ingredients || '').replace(/\n/g, '<br>');
-        const macrosHtml = recipe.macros
-            ? `<div class="macros">📊 <b>КБЖУ (примерно на 100г):</b> ${escapeHtml(recipe.macros)}</div>`
-            : '';
-
-        const inList = addedRecipes.includes(recipe.title);
-        const isFavorite = favorites.includes(recipe.title);
-
         card.innerHTML = `
-            <h3>🍞 ${escapeHtml(recipe.title)}</h3>
-            <p class="program">⚙️ Программа: ${escapeHtml(recipe.program)}</p>
-
-            <div class="ingredients">
-                <strong>Ингредиенты:</strong><br>
-                ${formattedIngredients}
-            </div>
-
-            ${recipe.note ? `<p class="note">💡 ${escapeHtml(recipe.note)}</p>` : ''}
+            <span class="category-badge">${escapeHtml(categoryLabel(category))}</span>
+            <h3>${escapeHtml(recipe.title)}</h3>
+            ${programHtml}
+            ${bodyHtml}
+            ${noteHtml}
             ${macrosHtml}
 
-            <button class="fav-btn ${isFavorite ? 'active' : ''}" type="button">
-                ${isFavorite ? '★ В избранном' : '☆ В избранное'}
-            </button>
+            <div class="actions">
+                <button class="fav-btn ${isFavorite ? 'active' : ''}" type="button">
+                    ${isFavorite ? '★ В избранном' : '☆ В избранное'}
+                </button>
 
-            <button class="add-to-cart ${inList ? 'added' : ''}" type="button">
-                ${inList ? '✓ Уже в списке' : '🛒 В список покупок'}
-            </button>
+                ${canAddToCart ? `
+                    <button class="add-to-cart ${inList ? 'added' : ''}" type="button">
+                        ${inList ? '✓ В списке' : '🛒 Купить'}
+                    </button>
+                ` : ''}
+            </div>
         `;
 
-        card.querySelector('.fav-btn').addEventListener('click', () => {
-            toggleFavorite(recipe.title);
-        });
+        const favBtn = card.querySelector('.fav-btn');
+        if (favBtn) {
+            favBtn.addEventListener('click', () => {
+                toggleFavorite(recipe.title);
+            });
+        }
 
-        card.querySelector('.add-to-cart').addEventListener('click', () => {
-            if (addedRecipes.includes(recipe.title)) {
-                openShopping();
-            } else {
-                addRecipeToShopping(recipe);
-            }
-        });
+        const addBtn = card.querySelector('.add-to-cart');
+        if (addBtn) {
+            addBtn.addEventListener('click', () => {
+                if (addedRecipes.includes(recipe.title)) {
+                    openShopping();
+                } else {
+                    addRecipeToShopping(recipe);
+                }
+            });
+        }
 
         recipeList.appendChild(card);
     });

@@ -10,14 +10,14 @@
     <header>
         <div>
             <h1>MBM-900</h1>
-            <div class="subtitle">Рецепты и список покупок</div>
+            <div class="subtitle">Рецепты и справка</div>
         </div>
 
         <div class="controls">
-            <button id="cart-btn" type="button">🛒 <span id="cart-count">0</span></button>
-            <button id="decrease" type="button">A-</button>
-            <button id="reset" type="button">A</button>
-            <button id="increase" type="button">A+</button>
+            <button id="cart-btn" type="button" title="Список покупок">🛒 <span id="cart-count">0</span></button>
+            <button id="decrease" type="button" title="Уменьшить шрифт">A-</button>
+            <button id="reset" type="button" title="Обычный шрифт">A</button>
+            <button id="increase" type="button" title="Увеличить шрифт">A+</button>
         </div>
     </header>
 
@@ -29,8 +29,7 @@
             </div>
 
             <p class="shopping-hint">
-                Добавляй рецепты кнопкой «В список покупок».
-                Продукты с одинаковым названием объединяются.
+                Базовые продукты: вода, соль, сахар, дрожжи и масло не добавляются.
             </p>
 
             <div id="shopping-list"></div>
@@ -43,12 +42,13 @@
     </section>
 
     <main>
-                <div class="filters">
+        <div class="filters">
             <button class="filter-btn active" data-filter="all">Все</button>
-            <button class="filter-btn" data-filter="favorite">⭐ Избранное</button>
-            <button class="filter-btn" data-filter="instruction">📖 Инструкция</button>
+            <button class="filter-btn" data-filter="favorite">⭐ Мои избранные</button>
+            <button class="filter-btn" data-filter="instruction">📖 По инструкции</button>
             <button class="filter-btn" data-filter="home">🏠 Домашние</button>
             <button class="filter-btn" data-filter="expert">👨‍🍳 Экспертные (БЖУ)</button>
+            <button class="filter-btn" data-filter="guide">📘 Справка</button>
         </div>
 
         <div id="recipe-list"></div>
