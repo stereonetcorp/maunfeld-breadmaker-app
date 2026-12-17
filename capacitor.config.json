@@ -1,0 +1,11 @@
+{
+  "appId": "com.stereonetcorp.mbm900bread",
+  "appName": "MBM-900 Bread",
+  "webDir": "docs",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
