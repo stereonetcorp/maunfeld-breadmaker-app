@@ -7,6 +7,7 @@ const cartCountEl = document.getElementById('cart-count');
 const closeShoppingBtn = document.getElementById('close-shopping');
 const clearShoppingBtn = document.getElementById('clear-shopping');
 const copyShoppingBtn = document.getElementById('copy-shopping');
+const themeBtn = document.getElementById('theme-btn');
 
 // --- СТОП-ЛИСТ ДЛЯ СПИСКА ПОКУПОК ---
 const PANTRY_ITEMS = [
@@ -18,7 +19,7 @@ const PANTRY_ITEMS = [
     'маргарин'
 ];
 
-// --- ШРИФТ ---
+// --- ШРИФТ: только две кнопки A- и A+ ---
 let scale = parseFloat(localStorage.getItem('fontScale')) || 1;
 
 function applyScale() {
@@ -37,13 +38,45 @@ document.getElementById('increase').onclick = () => {
     applyScale();
 };
 
-document.getElementById('reset').onclick = () => {
-    scale = 1;
-    localStorage.setItem('fontScale', scale);
-    applyScale();
+applyScale();
+
+// --- ТЕМЫ ---
+const THEMES = ['light', 'dark', 'bread', 'bun'];
+
+const THEME_ICONS = {
+    light: '☀️',
+    dark: '🌙',
+    bread: '🍞',
+    bun: '🥐'
 };
 
-applyScale();
+const THEME_NAMES = {
+    light: 'Светлая',
+    dark: 'Тёмная',
+    bread: 'Хлебная',
+    bun: 'Булочная'
+};
+
+let theme = localStorage.getItem('mbm900-theme') || 'bread';
+
+if (!THEMES.includes(theme)) {
+    theme = 'bread';
+}
+
+function applyTheme() {
+    document.body.setAttribute('data-theme', theme);
+    themeBtn.textContent = THEME_ICONS[theme];
+    themeBtn.title = `Тема: ${THEME_NAMES[theme]}. Нажми, чтобы сменить.`;
+}
+
+themeBtn.addEventListener('click', () => {
+    const currentIndex = THEMES.indexOf(theme);
+    theme = THEMES[(currentIndex + 1) % THEMES.length];
+    localStorage.setItem('mbm900-theme', theme);
+    applyTheme();
+});
+
+applyTheme();
 
 // --- ДАННЫЕ ---
 let shoppingList = [];
@@ -67,6 +100,24 @@ try {
     favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 } catch (e) {
     favorites = [];
+}
+
+function saveFavorites() {
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+}
+
+// Удаляем из избранного справки, если они случайно попали туда в старой версии
+const guideTitles = new Set(
+    RECIPES
+        .filter(recipe => (recipe.category || 'instruction') === 'guide')
+        .map(recipe => recipe.title)
+);
+
+const cleanedFavorites = favorites.filter(title => !guideTitles.has(title));
+
+if (cleanedFavorites.length !== favorites.length) {
+    favorites = cleanedFavorites;
+    saveFavorites();
 }
 
 function categoryLabel(category) {
@@ -257,11 +308,7 @@ function renderShopping() {
     });
 }
 
-// --- ИЗБРАННОЕ ---
-function saveFavorites() {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-}
-
+// --- РЕЦЕПТЫ ---
 function toggleFavorite(title) {
     if (favorites.includes(title)) {
         favorites = favorites.filter(item => item !== title);
@@ -273,14 +320,16 @@ function toggleFavorite(title) {
     renderRecipes();
 }
 
-// --- РЕНДЕР ---
 function renderRecipes() {
     recipeList.innerHTML = '';
 
     let filtered;
 
     if (currentFilter === 'favorite') {
-        filtered = RECIPES.filter(recipe => favorites.includes(recipe.title));
+        filtered = RECIPES.filter(recipe => {
+            const category = recipe.category || 'instruction';
+            return category !== 'guide' && favorites.includes(recipe.title);
+        });
     } else {
         filtered = RECIPES.filter(recipe => {
             const category = recipe.category || 'instruction';
@@ -290,7 +339,7 @@ function renderRecipes() {
 
     if (!filtered.length) {
         if (currentFilter === 'favorite') {
-            recipeList.innerHTML = '<div class="empty">Пока нет избранных материалов. Нажми «☆ В избранное» на любом рецепте или разделе.</div>';
+            recipeList.innerHTML = '<div class="empty">Пока нет избранных рецептов. Нажми «☆ В избранное» на любом рецепте.</div>';
         } else {
             recipeList.innerHTML = '<div class="empty">Ничего не найдено.</div>';
         }
@@ -300,8 +349,11 @@ function renderRecipes() {
 
     filtered.forEach(recipe => {
         const category = recipe.category || 'instruction';
+        const isGuide = category === 'guide';
         const isInfo = recipe.type === 'info';
-        const canAddToCart = !isInfo && (recipe.ingredients || '').trim().length > 0;
+
+        const canAddToCart = !isGuide && !isInfo && (recipe.ingredients || '').trim().length > 0;
+        const showFav = !isGuide;
 
         const formattedIngredients = escapeHtml(recipe.ingredients || '').replace(/\n/g, '<br>');
         const formattedInfo = escapeHtml(recipe.info || '').replace(/\n/g, '<br>');
@@ -329,12 +381,32 @@ function renderRecipes() {
             ? `<div class="macros">📊 <b>КБЖУ примерно на 100 г:</b> ${escapeHtml(recipe.macros)}</div>`
             : '';
 
-        const programHtml = recipe.program && category !== 'guide'
+        const programHtml = recipe.program && !isGuide
             ? `<p class="program">⚙️ ${escapeHtml(recipe.program)}</p>`
             : '';
 
         const isFavorite = favorites.includes(recipe.title);
         const inList = addedRecipes.includes(recipe.title);
+
+        let actionsHtml = '';
+
+        if (showFav || canAddToCart) {
+            actionsHtml = `
+                <div class="actions">
+                    ${showFav ? `
+                        <button class="fav-btn ${isFavorite ? 'active' : ''}" type="button">
+                            ${isFavorite ? '★ В избранном' : '☆ В избранное'}
+                        </button>
+                    ` : ''}
+
+                    ${canAddToCart ? `
+                        <button class="add-to-cart ${inList ? 'added' : ''}" type="button">
+                            ${inList ? '✓ В списке' : '🛒 Купить'}
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+        }
 
         const card = document.createElement('div');
         card.className = 'recipe-card';
@@ -346,18 +418,7 @@ function renderRecipes() {
             ${bodyHtml}
             ${noteHtml}
             ${macrosHtml}
-
-            <div class="actions">
-                <button class="fav-btn ${isFavorite ? 'active' : ''}" type="button">
-                    ${isFavorite ? '★ В избранном' : '☆ В избранное'}
-                </button>
-
-                ${canAddToCart ? `
-                    <button class="add-to-cart ${inList ? 'added' : ''}" type="button">
-                        ${inList ? '✓ В списке' : '🛒 Купить'}
-                    </button>
-                ` : ''}
-            </div>
+            ${actionsHtml}
         `;
 
         const favBtn = card.querySelector('.fav-btn');

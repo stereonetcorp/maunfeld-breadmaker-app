@@ -6,17 +6,17 @@
     <title>Хлебопечь MBM-900</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-theme="bread">
     <header>
-        <div>
+        <div class="brand">
             <h1>MBM-900</h1>
             <div class="subtitle">Рецепты и справка</div>
         </div>
 
         <div class="controls">
+            <button id="theme-btn" type="button" title="Сменить тему">🍞</button>
             <button id="cart-btn" type="button" title="Список покупок">🛒 <span id="cart-count">0</span></button>
-            <button id="decrease" type="button" title="Уменьшить шрифт">A-</button>
-            <button id="reset" type="button" title="Обычный шрифт">A</button>
+            <button id="decrease" type="button" title="Уменьшить шрифт">A−</button>
             <button id="increase" type="button" title="Увеличить шрифт">A+</button>
         </div>
     </header>
