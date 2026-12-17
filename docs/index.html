@@ -8,24 +8,51 @@
 </head>
 <body>
     <header>
-        <h1>MBM-900</h1>
-        <div class="font-controls">
-            <button id="decrease">A-</button>
-            <button id="reset">A</button>
-            <button id="increase">A+</button>
+        <div>
+            <h1>MBM-900</h1>
+            <div class="subtitle">Рецепты и список покупок</div>
+        </div>
+
+        <div class="controls">
+            <button id="cart-btn" type="button">🛒 <span id="cart-count">0</span></button>
+            <button id="decrease" type="button">A-</button>
+            <button id="reset" type="button">A</button>
+            <button id="increase" type="button">A+</button>
         </div>
     </header>
+
+    <section id="shopping-panel" hidden>
+        <div class="shopping-card">
+            <div class="shopping-top">
+                <h2>Список покупок</h2>
+                <button id="close-shopping" type="button">Закрыть</button>
+            </div>
+
+            <p class="shopping-hint">
+                Добавляй рецепты кнопкой «В список покупок».
+                Продукты с одинаковым названием объединяются.
+            </p>
+
+            <div id="shopping-list"></div>
+
+            <div class="shopping-actions">
+                <button id="copy-shopping" type="button">Скопировать</button>
+                <button id="clear-shopping" type="button">Очистить</button>
+            </div>
+        </div>
+    </section>
+
     <main>
-        <h2>Привет! Это заготовка нашего приложения.</h2>
-        <p>Попробуй нажать кнопки сверху справа, чтобы изменить размер шрифта. Твой выбор сохранится!</p>
         <div class="filters">
             <button class="filter-btn active" data-filter="all">Все</button>
             <button class="filter-btn" data-filter="instruction">📖 Инструкция</button>
             <button class="filter-btn" data-filter="home">🏠 Домашние</button>
             <button class="filter-btn" data-filter="expert">👨‍🍳 Экспертные (БЖУ)</button>
         </div>
-	<div id="recipe-list">Здесь скоро появятся рецепты из инструкции...</div>
+
+        <div id="recipe-list"></div>
     </main>
+
     <script src="recipes.js"></script>
     <script src="app.js"></script>
 </body>
