@@ -77,3 +77,33 @@ button:active { transform: scale(0.95); }
     border-left: 4px solid #ffb300; 
     color: #5d4037;
 }
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.filter-btn {
+    background: #fff;
+    color: #5d4037;
+    border: 2px solid #d7ccc8;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+.filter-btn.active {
+    background: #8d6e63;
+    color: white;
+    border-color: #8d6e63;
+}
+.macros {
+    font-size: 0.85em;
+    color: #33691e;
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 4px solid #7cb342;
+}
