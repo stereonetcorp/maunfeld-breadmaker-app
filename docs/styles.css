@@ -1,0 +1,42 @@
+:root {
+    --font-scale: 1;
+    --bg: #faf7f2;
+    --accent: #8d6e63;
+    --text: #2d241d;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: calc(16px * var(--font-scale));
+    margin: 0;
+    line-height: 1.5;
+}
+
+header {
+    background: var(--accent);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+h1 { margin: 0; font-size: 1.4em; }
+main { padding: 20px; max-width: 800px; margin: 0 auto; }
+
+button {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    margin-left: 5px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:active { transform: scale(0.95); }
