@@ -1,0 +1,19 @@
+{
+  "name": "maunfeld-breadmaker-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Рецепты для хлебопечи MAUNFELD MBM-900",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "build:android": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
