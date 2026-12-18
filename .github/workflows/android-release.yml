@@ -57,10 +57,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Android SDK 34
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - name: Android SDK (без сторонних экшенов)
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK" ]; then echo "Android SDK не найден по пути $SDK"; exit 1; fi
+          SM="$(command -v sdkmanager || true)"
+          if [ -z "$SM" ]; then
+            SM="$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          fi
+          if [ -z "$SM" ]; then echo "sdkmanager не найден"; ls -R "$SDK" | head -50; exit 1; fi
+          echo "SDK: $SDK"
+          echo "sdkmanager: $SM"
+          yes | "$SM" --sdk_root="$SDK" --licenses > /dev/null || true
+          "$SM" --sdk_root="$SDK" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          echo "$(dirname "$SM")" >> "$GITHUB_PATH"
 
       - name: Зависимости
         run: npm install --no-audit --no-fund
@@ -72,6 +85,7 @@ jobs:
         run: |
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - name: Иконки приложения и версия
         env:
@@ -105,7 +119,7 @@ jobs:
             {
               echo "### Создан новый ключ подписи"
               echo "Секреты ANDROID_KEYSTORE_* не заданы."
-              echo "Скачайте артефакт signing-keystore и добавьте его в секреты репозитория,"
+              echo "Скачайте артефакт signing-keystore-SAVE-THIS и добавьте его в секреты репозитория,"
               echo "иначе следующая версия не сможет обновить уже установленное приложение."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
