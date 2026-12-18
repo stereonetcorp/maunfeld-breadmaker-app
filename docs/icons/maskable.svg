@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3E1F0B"/><stop offset=".55" stop-color="#8A3D12"/><stop offset="1" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="cm" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#FFE2A8"/><stop offset=".45" stop-color="#F2A03D"/><stop offset="1" stop-color="#B4531A"/>
+    </linearGradient>
+    <clipPath id="dm"><path d="M300 610c0-150 96-256 212-256s212 106 212 256z"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgm)"/>
+  <g stroke="#FFE9C7" stroke-opacity=".8" stroke-width="24" stroke-linecap="round" fill="none">
+    <path d="M440 320c-22-32 20-52 0-84"/><path d="M512 300c-24-34 22-56 0-92"/><path d="M584 320c-22-32 20-52 0-84"/>
+  </g>
+  <path d="M300 610c0-150 96-256 212-256s212 106 212 256z" fill="url(#cm)"/>
+  <g clip-path="url(#dm)" fill="#8A3D12" fill-opacity=".38">
+    <rect x="356" y="410" width="34" height="240" rx="17" transform="rotate(28 373 530)"/>
+    <rect x="496" y="392" width="34" height="260" rx="17" transform="rotate(28 513 522)"/>
+    <rect x="636" y="410" width="34" height="240" rx="17" transform="rotate(28 653 530)"/>
+  </g>
+  <path d="M282 610h460v42a56 56 0 0 1-56 56H338a56 56 0 0 1-56-56z" fill="#6B2E0E"/>
+  <rect x="282" y="610" width="460" height="12" fill="#FFD98A" fill-opacity=".45"/>
+</svg>

@@ -1,60 +1,328 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="bread">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Хлебопечь MBM-900</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пекарня MBM-900 — рецепты и пульт хлебопечки</title>
+<meta name="description" content="Рецепты для хлебопечи MAUNFELD MBM-900PB/PW: какие кнопки нажимать, список покупок, таймеры, остывание хлеба.">
+<meta name="theme-color" content="#F4E9D8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body data-theme="bread">
-    <header>
-        <div class="brand">
-            <h1>MBM-900</h1>
-            <div class="subtitle">Рецепты и справка</div>
+<body data-theme="bread" data-cat="all">
+
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-loaf" viewBox="0 0 24 24"><path d="M3 15c0-5 4-9 9-9s9 4 9 9"/><path d="M3 15h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 12.5 10.5 9M12 12l2.5-3.5M16 13l2-3"/></symbol>
+<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 4-6 0 3-1 5-4 6zM12 9c0-3-2-5-4-6 0 3 1 5 4 6zM12 14c0-3 2-4 4-5 0 3-1 4-4 5zM12 14c0-3-2-4-4-5 0 3 1 4 4 5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2l2.2 9.4A2 2 0 0 0 9.2 16h8.4a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="19" r="1.4"/><circle cx="18" cy="19" r="1.4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9 3h6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 18 12 8 18.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 8h.01"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9-5.2M18 13v3l2 2H7"/><path d="M10 20a2 2 0 0 0 4 0M4 4l16 16"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></symbol>
+<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 20h16"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13H8"/></symbol>
+<symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 12a4 4 0 0 1 1-7.7A4 4 0 0 1 12 3a4 4 0 0 1 5 1.3A4 4 0 0 1 18 12z"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="grain"></span>
+</div>
+
+<a class="skip" href="#catalog">К рецептам</a>
+
+<header class="appbar" id="appbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark"><svg><use href="#i-loaf"/></svg></span>
+    <span class="brand-txt"><b>Пекарня MBM-900</b><small>MAUNFELD MBM-900PB / PW · 13 программ</small></span>
+  </a>
+  <div class="appbar-tools">
+    <button class="ib" id="soundBtn" type="button" aria-pressed="true" title="Звук таймеров"><svg><use href="#i-bell"/></svg></button>
+    <button class="ib" id="themeBtn" type="button" title="Тема оформления"><span class="theme-dot"></span><span id="themeName">Хлебная</span></button>
+    <div class="fontgrp" role="group" aria-label="Размер шрифта">
+      <button class="ib" id="fontDown" type="button" title="Уменьшить шрифт">A−</button>
+      <button class="ib" id="fontUp" type="button" title="Увеличить шрифт">A+</button>
+    </div>
+    <button class="ib cart" id="cartBtn" type="button" title="Список покупок">
+      <svg><use href="#i-cart"/></svg><span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <aside class="rail" id="rail" aria-label="Пульт хлебопечки и таймеры">
+    <div class="rail-inner">
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Пульт хлебопечки</h2>
+          <span class="panel-sub" id="panelTarget">Свободный режим — нажимайте кнопки</span>
         </div>
 
-        <div class="controls">
-            <button id="theme-btn" type="button" title="Сменить тему">🍞</button>
-            <button id="cart-btn" type="button" title="Список покупок">🛒 <span id="cart-count">0</span></button>
-            <button id="decrease" type="button" title="Уменьшить шрифт">A−</button>
-            <button id="increase" type="button" title="Увеличить шрифт">A+</button>
+        <div class="lcd" id="lcd" data-run="0">
+          <div class="lcd-top">
+            <span class="lcd-prog" id="lcdProg">1</span>
+            <span class="lcd-name" id="lcdName">Основная</span>
+            <span class="lcd-dots" id="lcdDots"><i></i><i></i></span>
+          </div>
+          <div class="lcd-grid">
+            <div><b id="lcdWeight">900 г</b><small>РАЗМЕР</small></div>
+            <div><b id="lcdCrust">Средняя</b><small>КОРОЧКА</small></div>
+            <div><b id="lcdTime">03:00</b><small>ВРЕМЯ</small></div>
+          </div>
+          <div class="lcd-note" id="lcdNote">Замес → расстойка → выпекание → подогрев 60 мин</div>
+          <div class="lcd-bar"><i id="lcdBar"></i></div>
         </div>
-    </header>
 
-    <section id="shopping-panel" hidden>
-        <div class="shopping-card">
-            <div class="shopping-top">
-                <h2>Список покупок</h2>
-                <button id="close-shopping" type="button">Закрыть</button>
+        <div class="keys" id="keys">
+          <button class="key key-menu" data-key="menu" type="button">МЕНЮ</button>
+          <button class="key" data-key="crust" type="button">КОРОЧКА</button>
+          <button class="key" data-key="size" type="button">РАЗМЕР</button>
+          <button class="key" data-key="time" type="button">ВРЕМЯ</button>
+          <button class="key key-start" data-key="start" type="button">СТАРТ/СТОП</button>
+        </div>
+
+        <div class="tools" id="tools">
+          <label class="tool tool-wide">
+            <span>Программа</span>
+            <select id="tProgram"></select>
+          </label>
+
+          <div class="tool">
+            <span>Размер</span>
+            <div class="seg" id="tWeight" role="group" aria-label="Размер хлеба">
+              <button type="button" data-w="700">700 г</button><button type="button" data-w="900">900 г</button>
             </div>
+          </div>
 
-            <p class="shopping-hint">
-                Базовые продукты: вода, соль, сахар, дрожжи и масло не добавляются.
-            </p>
-
-            <div id="shopping-list"></div>
-
-            <div class="shopping-actions">
-                <button id="copy-shopping" type="button">Скопировать</button>
-                <button id="clear-shopping" type="button">Очистить</button>
+          <div class="tool">
+            <span>Корочка</span>
+            <div class="seg" id="tCrust" role="group" aria-label="Цвет корочки">
+              <button type="button" data-c="light">Светлая</button><button type="button" data-c="medium">Средняя</button><button type="button" data-c="dark">Тёмная</button>
             </div>
+          </div>
+
+          <label class="tool">
+            <span>Отложенный старт · <b id="tDelayVal">выкл</b></span>
+            <div class="stepper">
+              <button type="button" id="tDelayMinus" aria-label="Меньше">−</button>
+              <input id="tDelay" type="range" min="0" max="780" step="10" value="0" aria-label="Отложенный старт, минуты">
+              <button type="button" id="tDelayPlus" aria-label="Больше">+</button>
+            </div>
+          </label>
+
+          <label class="tool">
+            <span>Скорость показа · <b id="tSpeedVal">1.0×</b></span>
+            <input id="tSpeed" type="range" min="0.5" max="3" step="0.1" value="1">
+          </label>
+
+          <label class="tool">
+            <span>Подогрев · <b id="tWarmVal">60 мин</b></span>
+            <input id="tWarm" type="range" min="5" max="60" step="5" value="60">
+          </label>
+
+          <label class="tool">
+            <span>Остывание · <b id="tCoolVal">25 мин</b></span>
+            <input id="tCool" type="range" min="10" max="40" step="5" value="25">
+          </label>
+
+          <label class="tool tool-check">
+            <input id="tHints" type="checkbox" checked>
+            <span>Подсказки и журнал нажатий</span>
+          </label>
+
+          <label class="tool">
+            <span>Тема</span>
+            <select id="tTheme">
+              <option value="bread">Хлебная</option>
+              <option value="bun">Булочная</option>
+              <option value="light">Светлая</option>
+              <option value="dark">Тёмная</option>
+            </select>
+          </label>
+
+          <div class="tool tool-btns">
+            <button class="btn btn-ghost" id="tReset" type="button"><svg><use href="#i-reset"/></svg>Сброс</button>
+            <button class="btn btn-ghost" id="tRandom" type="button"><svg><use href="#i-dice"/></svg>Случайный</button>
+            <button class="btn btn-ghost" id="tCopy" type="button"><svg><use href="#i-copy"/></svg>Инструкция</button>
+            <button class="btn btn-solid" id="tPlay" type="button"><svg><use href="#i-play"/></svg>Показать нажатия</button>
+          </div>
         </div>
+
+        <ol class="log" id="log" aria-live="polite"></ol>
+      </section>
+
+      <section class="timers" id="timers" aria-label="Таймеры пекарни"></section>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+
+    <section class="hero">
+      <div class="hero-txt">
+        <p class="eyebrow"><svg><use href="#i-wheat"/></svg> Инструкция превращена в действия</p>
+        <h1>Что нажать,<br>чтобы хлеб получился</h1>
+        <p class="lead">Каждый рецепт заканчивается точной последовательностью кнопок: <b>МЕНЮ → КОРОЧКА → РАЗМЕР → ВРЕМЯ → СТАРТ/СТОП</b>. Плюс — когда доставать хлеб, сколько остывать и что не попадает в список покупок.</p>
+        <div class="hero-cta">
+          <button class="btn btn-solid" id="heroPlay" type="button"><svg><use href="#i-play"/></svg>Показать пример нажатий</button>
+          <button class="btn btn-line" id="heroCool" type="button"><svg><use href="#i-timer"/></svg>Когда доставать хлеб</button>
+        </div>
+      </div>
+      <dl class="stats" id="stats"></dl>
     </section>
 
-    <main>
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">Все</button>
-            <button class="filter-btn" data-filter="favorite">⭐ Мои избранные</button>
-            <button class="filter-btn" data-filter="instruction">📖 По инструкции</button>
-            <button class="filter-btn" data-filter="home">🏠 Домашние</button>
-            <button class="filter-btn" data-filter="expert">👨‍🍳 Экспертные (БЖУ)</button>
-            <button class="filter-btn" data-filter="guide">📘 Справка</button>
-        </div>
+    <section class="toolbar" id="catalog">
+      <div class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Поиск: мука, кефир, программа 5, джем…" autocomplete="off" aria-label="Поиск рецептов">
+        <button class="ib tiny" id="qClear" type="button" hidden aria-label="Очистить поиск"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <label class="sort">
+        <span>Сортировка</span>
+        <select id="sort">
+          <option value="custom">Мой порядок (перетаскивание)</option>
+          <option value="title">По названию</option>
+          <option value="program">По программе</option>
+          <option value="presses">Меньше нажатий</option>
+          <option value="cat">По разделу</option>
+        </select>
+      </label>
+      <div class="toolbar-btns">
+        <button class="btn btn-line" id="addBtn" type="button"><svg><use href="#i-plus"/></svg>Свой рецепт</button>
+        <button class="ib" id="exportBtn" type="button" title="Экспорт JSON" aria-label="Экспорт JSON"><svg><use href="#i-export"/></svg></button>
+        <button class="ib" id="importBtn" type="button" title="Импорт JSON" aria-label="Импорт JSON"><svg><use href="#i-import"/></svg></button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+    </section>
 
-        <div id="recipe-list"></div>
-    </main>
+    <nav class="chips" id="chips" aria-label="Разделы"></nav>
 
-    <script src="recipes.js"></script>
-    <script src="app.js"></script>
+    <div class="views">
+      <div class="views-row" id="views"></div>
+      <button class="btn btn-mini btn-ghost" id="saveViewBtn" type="button"><svg><use href="#i-plus"/></svg>Сохранить вид</button>
+      <form class="viewform" id="viewForm" hidden>
+        <input id="viewName" type="text" placeholder="Название вида, напр. «Бюджет на неделю»" maxlength="40" required>
+        <button class="btn btn-solid btn-mini" type="submit">Сохранить</button>
+        <button class="btn btn-ghost btn-mini" id="viewCancel" type="button">Отмена</button>
+      </form>
+    </div>
+
+    <div class="bulkbar" id="bulkbar" hidden>
+      <b id="bulkCount">0 выбрано</b>
+      <div class="bulk-actions">
+        <button class="btn btn-mini btn-line" id="bulkAll" type="button">Выбрать всё</button>
+        <button class="btn btn-mini btn-line" id="bulkCart" type="button"><svg><use href="#i-cart"/></svg>В список</button>
+        <button class="btn btn-mini btn-line" id="bulkFav" type="button"><svg><use href="#i-star"/></svg>В избранное</button>
+        <button class="btn btn-mini btn-danger" id="bulkDel" type="button"><svg><use href="#i-trash"/></svg>Удалить</button>
+        <button class="btn btn-mini btn-ghost" id="bulkClear" type="button">Снять</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+
+    <footer class="foot">
+      <p>Данные рецептов — из инструкции MAUNFELD MBM-900PB/PW и проверенных домашних пропорций. КБЖУ — ориентировочный расчёт по ингредиентам. Ctrl+K — поиск, Ctrl+Z — отменить, Esc — закрыть.</p>
+      <div class="foot-btns">
+        <button class="btn btn-mini btn-ghost" id="restoreBtn" type="button" hidden>Вернуть встроенные</button>
+        <button class="btn btn-mini btn-ghost" id="wipeBtn" type="button">Сбросить приложение</button>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="drawer-head">
+    <span class="badge-cat" id="dCat"></span>
+    <button class="ib" id="dClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+  <div class="drawer-foot" id="dFoot"></div>
+</aside>
+
+<aside class="drawer" id="editor" hidden role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <div class="drawer-head">
+    <h2 id="eTitle">Свой рецепт</h2>
+    <button class="ib" id="eClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <form class="drawer-body form" id="eForm">
+    <label class="field"><span>Название</span><input id="fTitle" type="text" maxlength="70" required placeholder="Напр. Хлеб на кефире с отрубями"></label>
+    <div class="field-row">
+      <label class="field"><span>Раздел</span><select id="fCat"><option value="home">Домашние</option><option value="expert">Экспертные (БЖУ)</option></select></label>
+      <label class="field"><span>Программа</span><select id="fProgram"></select></label>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Вес</span><select id="fWeight"><option value="">Не выбирается</option><option value="700">700 г</option><option value="900">900 г</option></select></label>
+      <label class="field"><span>Отложенный старт</span><select id="fDelay"><option value="ok">Можно</option><option value="no">Нельзя (скоропортящееся)</option></select></label>
+    </div>
+    <label class="field"><span>Ингредиенты — по строке «Название: количество»</span>
+      <textarea id="fIng" rows="8" required placeholder="Кефир: 250 мл&#10;Пшеничная мука: 480 г&#10;Соль: 1 ч. л.&#10;Дрожжи: 1,5 ч. л."></textarea>
+    </label>
+    <p class="form-hint" id="fParsed">0 ингредиентов</p>
+    <div class="field-row four">
+      <label class="field"><span>Ккал/100 г</span><input id="fK" type="number" min="0" max="900" step="1"></label>
+      <label class="field"><span>Белки</span><input id="fP" type="number" min="0" max="100" step="0.1"></label>
+      <label class="field"><span>Жиры</span><input id="fF" type="number" min="0" max="100" step="0.1"></label>
+      <label class="field"><span>Углеводы</span><input id="fC" type="number" min="0" max="150" step="0.1"></label>
+    </div>
+    <label class="field"><span>Заметка / совет</span><textarea id="fNote" rows="3" maxlength="400" placeholder="Что важно помнить: температура, влажность теста, порядок закладки…"></textarea></label>
+    <div class="preview" id="fPreview"></div>
+  </form>
+  <div class="drawer-foot">
+    <button class="btn btn-ghost" id="eCancel" type="button">Отмена</button>
+    <button class="btn btn-solid" id="eSave" type="submit" form="eForm"><svg><use href="#i-check"/></svg>Сохранить рецепт</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="drawer-head">
+    <h2 id="cTitle">Список покупок</h2>
+    <button class="ib" id="cClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="pantry">
+      <p class="pantry-title">Что всегда есть дома и не попадает в список</p>
+      <div class="pantry-chips" id="pantryChips"></div>
+    </div>
+    <form class="addline" id="addLineForm">
+      <input id="addLineName" type="text" placeholder="Добавить свой продукт" maxlength="50" required>
+      <input id="addLineAmount" type="text" placeholder="кол-во" maxlength="24">
+      <button class="btn btn-solid btn-mini" type="submit" aria-label="Добавить продукт"><svg><use href="#i-plus"/></svg></button>
+    </form>
+    <div id="cartList"></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-ghost" id="cClear" type="button"><svg><use href="#i-trash"/></svg>Очистить</button>
+    <button class="btn btn-solid" id="cCopy" type="button"><svg><use href="#i-copy"/></svg>Скопировать</button>
+  </div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p class="noscript">Приложению нужен включённый JavaScript.</p></noscript>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>

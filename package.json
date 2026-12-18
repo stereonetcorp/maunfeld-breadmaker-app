@@ -1,19 +1,24 @@
 {
   "name": "maunfeld-breadmaker-app",
   "private": true,
-  "version": "0.1.0",
-  "description": "Рецепты для хлебопечи MAUNFELD MBM-900",
+  "version": "1.0.0",
+  "description": "Пекарня MBM-900 — рецепты, пульт хлебопечки и список покупок для MAUNFELD MBM-900PB/PW",
+  "type": "module",
   "scripts": {
-    "cap:add": "npx cap add android",
-    "cap:sync": "npx cap sync android",
-    "cap:open": "npx cap open android",
-    "build:android": "cd android && ./gradlew assembleDebug"
+    "icons": "node scripts/generate-icons.mjs",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:config": "node scripts/configure-android.mjs",
+    "android:open": "cap open android",
+    "android:release": "cd android && gradlew assembleRelease",
+    "serve": "npx --yes serve docs -l 8080"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/cli": "^6.1.2",
+    "sharp": "^0.33.5"
   }
 }

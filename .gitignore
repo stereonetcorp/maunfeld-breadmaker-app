@@ -1,5 +1,8 @@
 node_modules/
 android/
+dist/
 .DS_Store
 Thumbs.db
 *.log
+*.keystore
+keystore.properties

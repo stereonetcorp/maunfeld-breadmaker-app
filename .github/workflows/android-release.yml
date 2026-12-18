@@ -1,0 +1,226 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Версия (например 1.0.0)'
+        required: false
+        default: ''
+      publish:
+        description: 'Опубликовать в GitHub Releases'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версия сборки
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            V="${GITHUB_REF_NAME#v}"
+          elif [ -n "${{ github.event.inputs.version }}" ]; then
+            V="${{ github.event.inputs.version }}"
+          else
+            V="1.0.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "code=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "Собираем версию $V"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      - name: Зависимости
+        run: npm install --no-audit --no-fund
+
+      - name: Web-иконки
+        run: npm run icons
+
+      - name: Android-платформа
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Иконки приложения и версия
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          APP_CODE: ${{ steps.ver.outputs.code }}
+        run: |
+          npm run icons
+          npm run android:config
+
+      - name: Ключ подписи
+        id: key
+        run: |
+          KS="$GITHUB_WORKSPACE/android/app/release.keystore"
+          mkdir -p "$(dirname "$KS")"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KS"
+            ALIAS="${KEY_ALIAS:-mbm900}"
+            SP="$KEYSTORE_PASSWORD"
+            KP="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+            echo "Использую ключ из секретов репозитория"
+          else
+            SP=$(openssl rand -hex 16)
+            KP="$SP"
+            ALIAS="mbm900"
+            keytool -genkeypair -v -keystore "$KS" -storetype PKCS12 -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -storepass "$SP" -keypass "$KP" \
+              -dname "CN=MBM-900 Bakery, O=StereoNetCorp, C=RU" > /dev/null
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Создан новый ключ подписи"
+              echo "Секреты ANDROID_KEYSTORE_* не заданы."
+              echo "Скачайте артефакт signing-keystore и добавьте его в секреты репозитория,"
+              echo "иначе следующая версия не сможет обновить уже установленное приложение."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo "storeFile=$KS"
+            echo "storePassword=$SP"
+            echo "keyAlias=$ALIAS"
+            echo "keyPassword=$KP"
+          } > android/keystore.properties
+
+      - name: Подключить подпись
+        env:
+          APP_VERSION: ${{ steps.ver.outputs.version }}
+          APP_CODE: ${{ steps.ver.outputs.code }}
+        run: npm run android:config
+
+      - name: Сборка release APK и AAB
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew --no-daemon assembleRelease bundleRelease
+
+      - name: Артефакты
+        run: |
+          mkdir -p dist
+          V="${{ steps.ver.outputs.version }}"
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/MBM900-$V.apk"
+          if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab "dist/MBM900-$V.aab"
+          fi
+          cp docs/icons/icon-512.png dist/playstore-icon-512.png
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MBM900-${{ steps.ver.outputs.version }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Ключ подписи (сохранить)
+        if: steps.key.outputs.generated == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-keystore-SAVE-THIS
+          path: |
+            android/app/release.keystore
+            android/keystore.properties
+          if-no-files-found: error
+
+      - name: Примечания к релизу
+        if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        run: |
+          V="${{ steps.ver.outputs.version }}"
+          {
+            echo "## Пекарня MBM-900 $V"
+            echo
+            echo "Приложение для хлебопечи MAUNFELD MBM-900PB / MBM-900PW. Работает офлайн."
+            echo
+            echo "**Что внутри**"
+            echo "- Все рецепты из инструкции: программа, вес, корочка и точная последовательность кнопок МЕНЮ → КОРОЧКА → РАЗМЕР → ВРЕМЯ → СТАРТ/СТОП."
+            echo "- Интерактивный пульт: показывает нажатия для выбранного рецепта, кнопки КОРОЧКА и РАЗМЕР гаснут там, где они неактивны."
+            echo "- Справка: когда доставать хлеб, нужно ли открывать крышку, остывание 20–25 минут, дозревание ржаного 2 часа, коды HHH / LLL / ERR."
+            echo "- Список покупок без воды, соли, сахара, дрожжей и масла; избранное, свои рецепты, таймеры, 4 темы, две кнопки размера шрифта."
+            echo
+            echo "**Установка**"
+            echo "Скачайте \`MBM900-$V.apk\`, откройте файл на телефоне и разрешите установку из этого источника."
+            echo
+            echo "\`.aab\` — формат для Google Play, для ручной установки не нужен."
+            if [ "${{ steps.key.outputs.generated }}" = "true" ]; then
+              echo
+              echo "> Ключ подписи создан в этой сборке и лежит в артефакте signing-keystore-SAVE-THIS. Без него нельзя выпустить обновление поверх установленного приложения."
+            fi
+          } > RELEASE.md
+
+      - name: Публикация в GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.ver.outputs.version) }}
+          name: Пекарня MBM-900 ${{ steps.ver.outputs.version }}
+          body_path: RELEASE.md
+          files: |
+            dist/MBM900-${{ steps.ver.outputs.version }}.apk
+            dist/MBM900-${{ steps.ver.outputs.version }}.aab
+            dist/playstore-icon-512.png
+          draft: false
+          prerelease: false
+
+  icons:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install --no-audit --no-fund
+
+      - run: node scripts/generate-icons.mjs
+
+      - name: Коммит PNG-иконок для GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/icons
+          if git diff --cached --quiet; then
+            echo "Иконки уже актуальны"
+          else
+            git commit -m "chore: PNG-иконки приложения [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

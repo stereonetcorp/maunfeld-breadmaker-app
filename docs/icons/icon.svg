@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Пекарня MBM-900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3E1F0B"/><stop offset=".52" stop-color="#8A3D12"/><stop offset="1" stop-color="#C2410C"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".34" r=".62">
+      <stop offset="0" stop-color="#FFC94D" stop-opacity=".75"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crust" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#FFE2A8"/><stop offset=".45" stop-color="#F2A03D"/><stop offset="1" stop-color="#B4531A"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9491A"/><stop offset="1" stop-color="#6B2E0E"/>
+    </linearGradient>
+    <clipPath id="dome"><path d="M212 660c0-206 134-352 300-352s300 146 300 352z"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="228" fill="url(#halo)"/>
+  <circle cx="512" cy="512" r="404" fill="none" stroke="#FFD98A" stroke-opacity=".22" stroke-width="10" stroke-dasharray="26 34"/>
+  <g stroke="#FFE9C7" stroke-opacity=".8" stroke-width="30" stroke-linecap="round" fill="none">
+    <path d="M404 268c-30-42 26-70 0-112"/>
+    <path d="M512 240c-32-46 28-76 0-122"/>
+    <path d="M620 268c-30-42 26-70 0-112"/>
+  </g>
+  <path d="M212 660c0-206 134-352 300-352s300 146 300 352z" fill="url(#crust)"/>
+  <g clip-path="url(#dome)">
+    <g fill="#8A3D12" fill-opacity=".38">
+      <rect x="286" y="380" width="46" height="330" rx="23" transform="rotate(28 309 545)"/>
+      <rect x="470" y="352" width="46" height="360" rx="23" transform="rotate(28 493 532)"/>
+      <rect x="654" y="380" width="46" height="330" rx="23" transform="rotate(28 677 545)"/>
+    </g>
+    <ellipse cx="404" cy="452" rx="132" ry="72" fill="#FFF3D6" fill-opacity=".3" transform="rotate(-24 404 452)"/>
+  </g>
+  <path d="M188 660h648v58a78 78 0 0 1-78 78H266a78 78 0 0 1-78-78z" fill="url(#base)"/>
+  <rect x="188" y="660" width="648" height="16" fill="#FFD98A" fill-opacity=".45"/>
+  <g fill="#FFE9C7" fill-opacity=".9">
+    <circle cx="330" cy="742" r="13"/><circle cx="512" cy="742" r="13"/><circle cx="694" cy="742" r="13"/>
+  </g>
+</svg>
