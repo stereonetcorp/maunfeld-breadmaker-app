@@ -153,6 +153,15 @@
             <span>Остывание · <b id="tCoolVal">25 мин</b></span>
             <input id="tCool" type="range" min="10" max="40" step="5" value="25">
           </label>
+          <label class="tool tool-wide">
+            <span>Время программы на дисплее · <b id="tProgTimeVal">—:—</b></span>
+            <div class="stepper">
+              <button type="button" id="tProgTimeMinus" aria-label="Минус 5 минут">−</button>
+              <input id="tProgTime" type="range" min="10" max="300" step="5" value="180" aria-label="Длительность программы в минутах">
+              <button type="button" id="tProgTimePlus" aria-label="Плюс 5 минут">+</button>
+            </div>
+            <span class="pp-rec" id="tProgTimeHint">Время снято с дисплея твоей хлебопечки. Можно поправить — запомнится.</span>
+          </label>
 
           <label class="tool tool-check">
             <input id="tHints" type="checkbox" checked>

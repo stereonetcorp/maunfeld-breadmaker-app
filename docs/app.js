@@ -1,4 +1,4 @@
-import { RECIPES, PROGRAMS, CATS, PANTRY_DEFAULT, PANTRY_OPTIONAL, prog, buildPlan, planText, ingredientsOf, isHome, catLabel, plural, fmtDelay } from './recipes.js';
+import { RECIPES, PROGRAMS, CATS, PANTRY_DEFAULT, PANTRY_OPTIONAL, prog, buildPlan, planText, ingredientsOf, isHome, catLabel, plural, fmtDelay, programMinutes, fmtClock, weightLabel } from './recipes.js';
 import * as S from './store.js';
 import { initPanel, setTarget, play, startTimer, chime, clickSound, syncThemeSelect, setProgram, setWeight, setCrust } from './panel.js';
 
@@ -111,7 +111,12 @@ function renderPassport() {
   const box = $('#passport');
   if (!n) { box.hidden = true; return; }
   const p = prog(n);
+  const st = S.get();
   const recs = S.allRecipes().filter(r => r.program === n && r.cat !== 'guide');
+  const dur = p.size
+    ? [700, 900].map(w => `${w} г → ${fmtClock(programMinutes(n, w, st.settings.times))}`).join(' · ')
+    : fmtClock(programMinutes(n, null, st.settings.times));
+  const base = programMinutes(n, p.size ? 900 : null, st.settings.times);
   box.hidden = false;
   box.innerHTML = `
     <div class="pp-head"><b>${p.n}. ${esc(p.name)}</b><span>${recs.length} ${plural(recs.length,'рецепт','рецепта','рецептов')}</span></div>
@@ -120,7 +125,12 @@ function renderPassport() {
       <span class="pp ${p.crust ? 'yes' : 'no'}">Корочка: ${p.crust ? 'выбирается' : 'не выбирается'}</span>
       <span class="pp ${p.delayOk ? 'yes' : 'no'}">Отложенный старт: ${p.delayOk ? 'до 13 ч' : 'нет'}</span>
     </div>
+    <p class="pp-rec">⏱ Длительность: ${dur}${base && fmtClock(base) !== '—:—' ? ` · начнёшь сейчас — готово к ${finishLocal(base)}` : ''}</p>
     <p class="pp-rec">${esc(p.rec)}</p>`;
+}
+function finishLocal(min) {
+  const d = new Date(Date.now() + min * 60000);
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 }
 
 function renderChips() {
@@ -343,7 +353,7 @@ function renderDrawer() {
       <h4>${icon('i-reset')}Твои настройки на пульте</h4>
       <div class="seg" id="dWeight" role="group" aria-label="Вес хлеба">
         ${(r.weights && r.weights.length ? r.weights : [null]).map(w => w
-          ? `<button type="button" data-w="${w}" aria-pressed="${w === drawerWeight}">${w} г</button>`
+          ? `<button type="button" data-w="${w}" aria-pressed="${w === drawerWeight}">${weightLabel(p.n, w, S.get().settings.times)}</button>`).join('')}
           : `<button type="button" disabled>вес не выбирается</button>`).join('')}
       </div>
       <div class="seg" id="dCrust" role="group" aria-label="Корочка" style="margin-top:6px">
@@ -814,7 +824,7 @@ applySound();
 initPanel();
 bind();
 render();
-S.subscribe(() => { $('#cartCount').textContent = S.get().list.filter(i => !i.bought).length; });
+S.subscribe(() => { $('#cartCount').textContent = S.get().list.filter(i => !i.bought).length; renderPassport(); });
 
 if ('serviceWorker' in navigator && !window.Capacitor && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

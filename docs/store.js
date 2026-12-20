@@ -30,7 +30,7 @@ function seedList() {
 }
 
 const initial = () => ({
-  settings:{ theme:'bread', font:1, sound:true, hints:true, speed:1, warm:60, cool:25 },
+  settings:{ theme:'bread', font:1, sound:true, hints:true, speed:1, warm:60, cool:25, times:{} },
   favorites:['m-basic','e-rye'],
   custom:[clone(seedCustom)],
   hidden:[],

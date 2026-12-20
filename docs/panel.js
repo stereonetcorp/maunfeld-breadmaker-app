@@ -1,4 +1,4 @@
-import { PROGRAMS, prog, CRUSTS, buildPlan, fmtDelay } from './recipes.js';
+import { PROGRAMS, prog, CRUSTS, buildPlan, fmtDelay, programMinutes, fmtClock, finishClock, timeKey } from './recipes.js';
 import { get, setting } from './store.js';
 
 const PKEY = 'mbm900:panel';
@@ -15,6 +15,8 @@ const el = {};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[c]));
 const savePanel = () => { try { localStorage.setItem(PKEY, JSON.stringify(panel)); } catch {} };
 const isStageMode = () => [8, 13].includes(prog(panel.program).n);
+const curKey = () => { const p = prog(panel.program); return timeKey(p.n, p.size ? panel.weight : null, p.size); };
+const curMinutes = () => { const p = prog(panel.program); return programMinutes(p.n, p.size ? panel.weight : null, get().settings.times); };
 
 /* ---------- звук ---------- */
 function tone(freq, dur = .12, type = 'sine', gain = .06, when = 0) {
@@ -36,21 +38,23 @@ export const clickSound = () => tone(880, .05, 'triangle', .035);
 export const chime = () => { tone(784, .18, 'sine', .07, 0); tone(988, .18, 'sine', .06, .16); tone(1319, .34, 'sine', .05, .32); };
 
 /* ---------- дисплей ---------- */
-function lcdTime() {
-  if (panel.delay) return fmtDelay(panel.delay);
-  if (isStageMode() && panel.stageMin) return fmtDelay(panel.stageMin);
-  return prog(panel.program).lcd || '--:--';
-}
-
 function lcd() {
   const p = prog(panel.program);
+  const st = get().settings;
+  const minutes = curMinutes();
+  const finish = finishClock(minutes, panel.delay);
+
   el.prog.textContent = p.n;
-  el.time.textContent = lcdTime();
+  el.time.textContent = panel.delay
+    ? fmtDelay(panel.delay)
+    : (isStageMode() && panel.stageMin ? fmtDelay(panel.stageMin) : fmtClock(minutes));
   el.note.textContent = running
     ? 'Программа идёт: на дисплее мигают две точки'
     : isStageMode()
       ? `Этап: ${STAGES[panel.stage]}. «Настройка» — следующий этап, «Время» — +10 минут к этапу.`
-      : p.desc;
+      : (minutes != null
+        ? `Длительность ${fmtClock(minutes)}${finish ? ' · если нажать СТАРТ сейчас, хлеб готов к ' + finish : ''}`
+        : p.desc);
   el.lcd.dataset.run = running ? '1' : '0';
 
   el.ind.querySelectorAll('[data-i]').forEach(s => {
@@ -85,6 +89,14 @@ function lcd() {
   el.tDelay.disabled = playing || !p.delayOk;
   el.tDelayVal.textContent = p.delayOk ? fmtDelay(panel.delay) : 'недоступно';
 
+  el.tProgTime.value = minutes ?? 180;
+  el.tProgTimeVal.textContent = fmtClock(minutes);
+  el.tProgTimeHint.textContent = minutes == null
+    ? 'Для этой программы времени нет в базе — выставь со своего дисплея, оно запомнится.'
+    : (st.times[curKey()] != null
+      ? 'Это твоё значение для данной программы и веса.'
+      : 'Время снято с дисплея твоей хлебопечки. Можно поправить — запомнится.');
+
   el.target.innerHTML = target
     ? `Цель: <b>${esc(target.recipe.title)}</b> · программа ${prog(target.recipe.program).n}${target.weight ? ' · ' + target.weight + ' г' : ''}`
     : 'Выбери программу на панели или в списке выше';
@@ -112,7 +124,8 @@ function press(key, { silent = false } = {}) {
     panel.program = panel.program % 13 + 1;
     panel.stage = 0; panel.stageMin = 0;
     const n = prog(panel.program);
-    log(`<b>МЕНЮ</b> → ${n.n}. ${esc(n.name)}${n.lcd ? ' · ' + n.lcd : ''}`, true);
+    const m = programMinutes(n.n, n.size ? panel.weight : null, get().settings.times);
+    log(`<b>МЕНЮ</b> → ${n.n}. ${esc(n.name)}${m != null ? ' · ' + fmtClock(m) : ''}`, true);
   }
   if (key === 'crust') {
     if (!p.crust) { log('КОРОЧКА неактивна в этой программе'); return; }
@@ -123,7 +136,8 @@ function press(key, { silent = false } = {}) {
   if (key === 'size') {
     if (!p.size) { log('РАЗМЕР неактивен в этой программе'); return; }
     panel.weight = panel.weight === 900 ? 700 : 900;
-    log(`<b>РАЗМЕР</b> → ${panel.weight} г`, true);
+    const m = curMinutes();
+    log(`<b>РАЗМЕР</b> → ${panel.weight} г${m != null ? ' · ' + fmtClock(m) : ''}`, true);
   }
   if (key === 'time') {
     if (isStageMode()) {
@@ -302,7 +316,9 @@ export function initPanel() {
     lcd:$('#lcd'), ind:$('#lcdInd'), prog:$('#lcdProg'), time:$('#lcdTime'), note:$('#lcdNote'),
     bar:$('#lcdBar'), log:$('#log'), tools:$('#tools'), target:$('#panelTarget'), play:$('#tPlay'),
     timers:$('#timers'), tWeight:$('#tWeight'), tCrust:$('#tCrust'), tDelay:$('#tDelay'),
-    tDelayVal:$('#tDelayVal'), tProgram:$('#tProgram'), panelRoot:$('#lcd').closest('.panel')
+    tDelayVal:$('#tDelayVal'), tProgram:$('#tProgram'),
+    tProgTime:$('#tProgTime'), tProgTimeVal:$('#tProgTimeVal'), tProgTimeHint:$('#tProgTimeHint'),
+    panelRoot:$('#lcd').closest('.panel')
   });
 
   el.tProgram.innerHTML = PROGRAMS.map(p => `<option value="${p.n}">${p.n}. ${p.name}</option>`).join('');
@@ -341,6 +357,15 @@ export function initPanel() {
   el.tDelay.addEventListener('input', () => setDelay(+el.tDelay.value));
   $('#tDelayMinus').addEventListener('click', () => setDelay(panel.delay - 30));
   $('#tDelayPlus').addEventListener('click', () => setDelay(panel.delay + 30));
+
+  const setProgTime = v => {
+    const val = Math.max(10, Math.min(300, Math.round(v)));
+    setting('times', { ...get().settings.times, [curKey()]: val });
+    lcd();
+  };
+  el.tProgTime.addEventListener('input', () => setProgTime(+el.tProgTime.value));
+  $('#tProgTimeMinus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) - 5));
+  $('#tProgTimePlus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) + 5));
 
   const s = get().settings;
   const speed = $('#tSpeed'), warm = $('#tWarm'), cool = $('#tCool'), hints = $('#tHints'), theme = $('#tTheme');
@@ -396,8 +421,9 @@ export function initPanel() {
   el.log.style.display = s.hints ? '' : 'none';
   renderTimers();
   lcd();
-  log('Пульт готов. Кнопки как на приборе: Меню, Время, Старт/Стоп, Настройка, Размер, Корочка.');
+  log('Пульт готов. Времена программ — с дисплея твоей хлебопечки.');
   setInterval(tickTimers, 250);
+  setInterval(() => { if (!playing) lcd(); }, 30000);
 }
 
 export function syncThemeSelect(theme) {
