@@ -39,7 +39,7 @@ const initial = () => ({
   list:seedList(),
   added:['e-oat-flax','h-kefir'],
   views:[{ id:'v1', name:'Бюджет на неделю', cat:'home', q:'мука', sort:'presses' }],
-  ui:{ cat:'all', q:'', sort:'custom' }
+  ui:{ cat:'all', q:'', sort:'custom', program:0 }
 });
 
 const GUIDE_IDS = new Set(GUIDE.map(g => g.id));

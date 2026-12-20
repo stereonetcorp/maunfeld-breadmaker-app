@@ -81,26 +81,33 @@
         </div>
 
         <div class="lcd" id="lcd" data-run="0">
-          <div class="lcd-top">
-            <span class="lcd-prog" id="lcdProg">1</span>
-            <span class="lcd-name" id="lcdName">Основная</span>
-            <span class="lcd-dots" id="lcdDots"><i></i><i></i></span>
+          <div class="lcd-ind" id="lcdInd">
+            <span data-i="light">светл.</span><span data-i="medium">средн.</span><span data-i="dark">темн.</span>
+            <span class="ind-gap"></span>
+            <span data-i="700">700 г</span><span data-i="900">900 г</span>
           </div>
-          <div class="lcd-grid">
-            <div><b id="lcdWeight">900 г</b><small>РАЗМЕР</small></div>
-            <div><b id="lcdCrust">Средняя</b><small>КОРОЧКА</small></div>
-            <div><b id="lcdTime">03:00</b><small>ВРЕМЯ</small></div>
+          <div class="lcd-main">
+            <span class="lcd-prog" id="lcdProg">1</span>
+            <span class="lcd-time" id="lcdTime">03:00</span>
+            <span class="lcd-dots" id="lcdDots"><i></i><i></i></span>
           </div>
           <div class="lcd-note" id="lcdNote">Замес → расстойка → выпекание → подогрев 60 мин</div>
           <div class="lcd-bar"><i id="lcdBar"></i></div>
         </div>
 
-        <div class="keys" id="keys">
-          <button class="key key-menu" data-key="menu" type="button">МЕНЮ</button>
-          <button class="key" data-key="crust" type="button">КОРОЧКА</button>
-          <button class="key" data-key="size" type="button">РАЗМЕР</button>
-          <button class="key" data-key="time" type="button">ВРЕМЯ</button>
-          <button class="key key-start" data-key="start" type="button">СТАРТ/СТОП</button>
+        <div class="keys-real">
+          <div class="keys-col">
+            <button class="key key-menu" data-key="menu" type="button">Меню</button>
+            <button class="key" data-key="time" type="button">Время</button>
+          </div>
+          <div class="keys-col">
+            <button class="key key-start" data-key="start" type="button">Старт/Стоп</button>
+            <button class="key" data-key="set" type="button">Настройка</button>
+          </div>
+        </div>
+        <div class="keys-real keys-bottom">
+          <button class="key" data-key="size" type="button">Размер</button>
+          <button class="key" data-key="crust" type="button">Корочка</button>
         </div>
 
         <div class="tools" id="tools">
@@ -191,6 +198,8 @@
       </div>
       <dl class="stats" id="stats"></dl>
     </section>
+    <nav class="progs" id="progs" aria-label="Программы хлебопечки"></nav>
+    <div class="passport" id="passport" hidden></div>
 
     <section class="toolbar" id="catalog">
       <div class="search">

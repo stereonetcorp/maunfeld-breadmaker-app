@@ -2,7 +2,8 @@ import { PROGRAMS, prog, CRUSTS, buildPlan, fmtDelay } from './recipes.js';
 import { get, setting } from './store.js';
 
 const PKEY = 'mbm900:panel';
-let panel = { program:1, weight:900, crust:'medium', delay:0 };
+const STAGES = ['замешивание','расстойка','выпекание','подогрев'];
+let panel = { program:1, weight:900, crust:'medium', delay:0, stage:0, stageMin:0 };
 try { panel = { ...panel, ...JSON.parse(localStorage.getItem(PKEY) || '{}') }; } catch {}
 
 let target = null;
@@ -13,8 +14,9 @@ const $ = s => document.querySelector(s);
 const el = {};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[c]));
 const savePanel = () => { try { localStorage.setItem(PKEY, JSON.stringify(panel)); } catch {} };
+const isStageMode = () => [8, 13].includes(prog(panel.program).n);
 
-/* ---------- звук: только осмысленные события ---------- */
+/* ---------- звук ---------- */
 function tone(freq, dur = .12, type = 'sine', gain = .06, when = 0) {
   if (!get().settings.sound) return;
   try {
@@ -34,20 +36,40 @@ export const clickSound = () => tone(880, .05, 'triangle', .035);
 export const chime = () => { tone(784, .18, 'sine', .07, 0); tone(988, .18, 'sine', .06, .16); tone(1319, .34, 'sine', .05, .32); };
 
 /* ---------- дисплей ---------- */
+function lcdTime() {
+  if (panel.delay) return fmtDelay(panel.delay);
+  if (isStageMode() && panel.stageMin) return fmtDelay(panel.stageMin);
+  return prog(panel.program).lcd || '--:--';
+}
+
 function lcd() {
   const p = prog(panel.program);
   el.prog.textContent = p.n;
-  el.name.textContent = p.name;
-  el.weight.textContent = p.size ? panel.weight + ' г' : '— —';
-  el.crust.textContent = p.crust ? CRUSTS[panel.crust] : '— —';
-  el.time.textContent = panel.delay ? fmtDelay(panel.delay) : (p.n === 1 ? '03:00' : 'AUTO');
-  el.weight.parentElement.classList.toggle('off', !p.size);
-  el.crust.parentElement.classList.toggle('off', !p.crust);
-  el.note.textContent = running ? 'Программа идёт: замес → расстойка → выпекание → подогрев 60 мин' : p.desc;
+  el.time.textContent = lcdTime();
+  el.note.textContent = running
+    ? 'Программа идёт: на дисплее мигают две точки'
+    : isStageMode()
+      ? `Этап: ${STAGES[panel.stage]}. «Настройка» — следующий этап, «Время» — +10 минут к этапу.`
+      : p.desc;
   el.lcd.dataset.run = running ? '1' : '0';
 
-  const dis = { menu:playing, crust:playing || !p.crust, size:playing || !p.size, time:playing || !p.delayOk, start:playing };
-  el.keys.querySelectorAll('[data-key]').forEach(b => { b.disabled = !!dis[b.dataset.key]; });
+  el.ind.querySelectorAll('[data-i]').forEach(s => {
+    const k = s.dataset.i;
+    const isCrust = ['light','medium','dark'].includes(k);
+    const active = isCrust ? (p.crust && k === panel.crust) : (p.size && k === String(panel.weight));
+    s.classList.toggle('on', active);
+    s.classList.toggle('dim', isCrust ? !p.crust : !p.size);
+  });
+
+  const dis = {
+    menu:playing,
+    crust:playing || !p.crust,
+    size:playing || !p.size,
+    time:playing || (!p.delayOk && !isStageMode()),
+    set:playing,
+    start:playing
+  };
+  el.panelRoot.querySelectorAll('[data-key]').forEach(b => { b.disabled = !!dis[b.dataset.key]; });
 
   el.tProgram.value = String(p.n);
   el.tProgram.disabled = playing;
@@ -65,7 +87,7 @@ function lcd() {
 
   el.target.innerHTML = target
     ? `Цель: <b>${esc(target.recipe.title)}</b> · программа ${prog(target.recipe.program).n}${target.weight ? ' · ' + target.weight + ' г' : ''}`
-    : 'Свободный режим — нажимайте кнопки';
+    : 'Выбери программу на панели или в списке выше';
 
   el.play.innerHTML = playing
     ? '<svg><use href="#i-pause"/></svg>Остановить показ'
@@ -82,14 +104,15 @@ function log(html, now = false) {
 
 function press(key, { silent = false } = {}) {
   const p = prog(panel.program);
-  const btn = el.keys.querySelector(`[data-key="${key}"]`);
+  const btn = el.panelRoot.querySelector(`[data-key="${key}"]`);
   if (btn) { btn.classList.add('down', 'flash'); setTimeout(() => btn.classList.remove('down', 'flash'), 220); }
   if (!silent) clickSound();
 
   if (key === 'menu') {
     panel.program = panel.program % 13 + 1;
+    panel.stage = 0; panel.stageMin = 0;
     const n = prog(panel.program);
-    log(`<b>МЕНЮ</b> → ${n.n}. ${esc(n.name)}`, true);
+    log(`<b>МЕНЮ</b> → ${n.n}. ${esc(n.name)}${n.lcd ? ' · ' + n.lcd : ''}`, true);
   }
   if (key === 'crust') {
     if (!p.crust) { log('КОРОЧКА неактивна в этой программе'); return; }
@@ -103,9 +126,24 @@ function press(key, { silent = false } = {}) {
     log(`<b>РАЗМЕР</b> → ${panel.weight} г`, true);
   }
   if (key === 'time') {
-    if (!p.delayOk) { log('ВРЕМЯ недоступно для «Джем»'); return; }
-    panel.delay = panel.delay >= 780 ? 0 : panel.delay + 30;
-    log(`<b>ВРЕМЯ</b> → ${fmtDelay(panel.delay)}`, true);
+    if (isStageMode()) {
+      panel.stageMin = panel.stageMin >= 180 ? 0 : panel.stageMin + 10;
+      log(`<b>ВРЕМЯ</b> → этап «${STAGES[panel.stage]}» ${panel.stageMin ? fmtDelay(panel.stageMin) : '0 мин'}`, true);
+    } else if (!p.delayOk) {
+      log('ВРЕМЯ недоступно для «Джем»');
+    } else {
+      panel.delay = panel.delay >= 780 ? 0 : panel.delay + 30;
+      log(`<b>ВРЕМЯ</b> → отложенный старт ${fmtDelay(panel.delay)}`, true);
+    }
+  }
+  if (key === 'set') {
+    if (isStageMode()) {
+      panel.stage = (panel.stage + 1) % STAGES.length;
+      panel.stageMin = 0;
+      log(`<b>НАСТРОЙКА</b> → этап «${STAGES[panel.stage]}», длительность ставится кнопкой ВРЕМЯ`, true);
+    } else {
+      log('НАСТРОЙКА работает в программах 8 «Выпекание» и 13 «Ручной режим» — там она переключает этапы');
+    }
   }
   if (key === 'start') {
     running = !running;
@@ -120,7 +158,7 @@ function press(key, { silent = false } = {}) {
 /* ---------- показ последовательности ---------- */
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const stepMs = () => 760 / (get().settings.speed || 1);
-const KEY_LABEL = { menu:'МЕНЮ', crust:'КОРОЧКА', size:'РАЗМЕР', time:'ВРЕМЯ', start:'СТАРТ/СТОП' };
+const KEY_LABEL = { menu:'МЕНЮ', crust:'КОРОЧКА', size:'РАЗМЕР', time:'ВРЕМЯ', set:'НАСТРОЙКА', start:'СТАРТ/СТОП' };
 
 export async function play(recipe, weight) {
   if (playing) { cancelPlay = true; return; }
@@ -129,7 +167,7 @@ export async function play(recipe, weight) {
 
   const plan = buildPlan(r, weight || (target && target.weight) || r.defaultWeight, { delayMin:panel.delay });
   playing = true; cancelPlay = false; running = false;
-  panel.program = 1; panel.crust = 'medium'; panel.weight = 900;
+  panel.program = 1; panel.crust = 'medium'; panel.weight = 900; panel.stage = 0; panel.stageMin = 0;
   savePanel();
   el.log.innerHTML = '';
   el.bar.style.width = '0%';
@@ -143,7 +181,7 @@ export async function play(recipe, weight) {
     el.bar.style.width = Math.round((i + 1) / total * 100) + '%';
 
     if (s.off) {
-      const b = el.keys.querySelector(`[data-key="${s.key}"]`);
+      const b = el.panelRoot.querySelector(`[data-key="${s.key}"]`);
       if (b) { b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 420); }
       log(`${KEY_LABEL[s.key]} — неактивна, пропускаем`);
     } else if (s.key === 'menu') {
@@ -173,19 +211,16 @@ export async function play(recipe, weight) {
   const cancelled = cancelPlay;
   playing = false; cancelPlay = false;
   el.bar.style.width = cancelled ? '0%' : '100%';
-  if (cancelled) {
-    log('Показ остановлен');
-  } else {
-    log('Готово. После сигнала: удерживайте СТАРТ/СТОП 2–3 секунды, выньте форму прихватками и остудите хлеб 20–25 минут.');
+  if (cancelled) log('Показ остановлен');
+  else {
+    log('Готово. После сигнала: удерживай СТАРТ/СТОП 2–3 секунды, вынь форму прихватками и остуди хлеб 20–25 минут.');
     chime();
   }
   lcd();
 }
 
 export function setTarget(recipe, weight) {
-  target = recipe && recipe.kind !== 'guide'
-    ? { recipe, weight:weight || recipe.defaultWeight || null }
-    : null;
+  target = recipe && recipe.kind !== 'guide' ? { recipe, weight:weight || recipe.defaultWeight || null } : null;
   if (target) {
     panel.program = recipe.program;
     if (target.weight && prog(panel.program).size) panel.weight = target.weight;
@@ -193,6 +228,9 @@ export function setTarget(recipe, weight) {
   }
   lcd();
 }
+export function setProgram(n) { panel.program = n; panel.stage = 0; panel.stageMin = 0; savePanel(); lcd(); }
+export function setWeight(w) { if (prog(panel.program).size) { panel.weight = w; savePanel(); lcd(); } }
+export function setCrust(c) { if (prog(panel.program).crust) { panel.crust = c; savePanel(); lcd(); } }
 
 /* ---------- таймеры ---------- */
 const timers = [
@@ -242,13 +280,8 @@ function tickTimers() {
     if (t.left <= 0) {
       t.run = false; t.flash = true; dirty = true; chime();
       window.dispatchEvent(new CustomEvent('mbm:toast', { detail:{
-        text: t.id === 'warm'
-          ? 'Подогрев закончился — хлеб пора вынимать из формы.'
-          : t.id === 'cool'
-            ? 'Хлеб остыл. Можно резать.'
-            : 'Ржаной хлеб дозрел — снимайте полотенце.',
-        kind:'ok'
-      } }));
+        text: t.id === 'warm' ? 'Подогрев закончился — хлеб пора вынимать из формы.' : t.id === 'cool' ? 'Хлеб остыл. Можно резать.' : 'Ржаной хлеб дозрел — снимайте полотенце.',
+        kind:'ok' } }));
     }
   });
   if (dirty) renderTimers();
@@ -266,17 +299,16 @@ export function startTimer(id) {
 /* ---------- инициализация ---------- */
 export function initPanel() {
   Object.assign(el, {
-    lcd:$('#lcd'), prog:$('#lcdProg'), name:$('#lcdName'), weight:$('#lcdWeight'), crust:$('#lcdCrust'),
-    time:$('#lcdTime'), note:$('#lcdNote'), bar:$('#lcdBar'), keys:$('#keys'), log:$('#log'),
-    tools:$('#tools'), target:$('#panelTarget'), play:$('#tPlay'), timers:$('#timers'),
-    tWeight:$('#tWeight'), tCrust:$('#tCrust'), tDelay:$('#tDelay'), tDelayVal:$('#tDelayVal'),
-    tProgram:$('#tProgram')
+    lcd:$('#lcd'), ind:$('#lcdInd'), prog:$('#lcdProg'), time:$('#lcdTime'), note:$('#lcdNote'),
+    bar:$('#lcdBar'), log:$('#log'), tools:$('#tools'), target:$('#panelTarget'), play:$('#tPlay'),
+    timers:$('#timers'), tWeight:$('#tWeight'), tCrust:$('#tCrust'), tDelay:$('#tDelay'),
+    tDelayVal:$('#tDelayVal'), tProgram:$('#tProgram'), panelRoot:$('#lcd').closest('.panel')
   });
 
   el.tProgram.innerHTML = PROGRAMS.map(p => `<option value="${p.n}">${p.n}. ${p.name}</option>`).join('');
   el.tProgram.value = String(panel.program);
 
-  el.keys.addEventListener('click', e => {
+  el.panelRoot.addEventListener('click', e => {
     const b = e.target.closest('[data-key]');
     if (!b || b.disabled) return;
     press(b.dataset.key);
@@ -284,9 +316,11 @@ export function initPanel() {
 
   el.tProgram.addEventListener('change', () => {
     panel.program = +el.tProgram.value;
+    panel.stage = 0; panel.stageMin = 0;
     savePanel(); lcd();
     const p = prog(panel.program);
     log(`Программа выбрана вручную: ${p.n}. ${esc(p.name)}`);
+    window.dispatchEvent(new CustomEvent('mbm:program', { detail:p.n }));
   });
 
   el.tWeight.addEventListener('click', e => {
@@ -303,10 +337,7 @@ export function initPanel() {
     log(`<b>КОРОЧКА</b> → ${CRUSTS[panel.crust]}`, true);
   });
 
-  const setDelay = v => {
-    panel.delay = Math.max(0, Math.min(780, v));
-    savePanel(); lcd();
-  };
+  const setDelay = v => { panel.delay = Math.max(0, Math.min(780, v)); savePanel(); lcd(); };
   el.tDelay.addEventListener('input', () => setDelay(+el.tDelay.value));
   $('#tDelayMinus').addEventListener('click', () => setDelay(panel.delay - 30));
   $('#tDelayPlus').addEventListener('click', () => setDelay(panel.delay + 30));
@@ -318,34 +349,15 @@ export function initPanel() {
   $('#tWarmVal').textContent = s.warm + ' мин';
   $('#tCoolVal').textContent = s.cool + ' мин';
 
-  speed.addEventListener('input', () => {
-    setting('speed', +speed.value);
-    $('#tSpeedVal').textContent = (+speed.value).toFixed(1) + '×';
-  });
-  warm.addEventListener('input', () => {
-    setting('warm', +warm.value);
-    $('#tWarmVal').textContent = warm.value + ' мин';
-    const t = timers.find(x => x.id === 'warm');
-    if (!t.run) { t.total = 0; t.left = 0; }
-    renderTimers();
-  });
-  cool.addEventListener('input', () => {
-    setting('cool', +cool.value);
-    $('#tCoolVal').textContent = cool.value + ' мин';
-    const t = timers.find(x => x.id === 'cool');
-    if (!t.run) { t.total = 0; t.left = 0; }
-    renderTimers();
-  });
-  hints.addEventListener('change', () => {
-    setting('hints', hints.checked);
-    el.note.style.display = hints.checked ? '' : 'none';
-    el.log.style.display = hints.checked ? '' : 'none';
-  });
+  speed.addEventListener('input', () => { setting('speed', +speed.value); $('#tSpeedVal').textContent = (+speed.value).toFixed(1) + '×'; });
+  warm.addEventListener('input', () => { setting('warm', +warm.value); $('#tWarmVal').textContent = warm.value + ' мин'; const t = timers.find(x => x.id === 'warm'); if (!t.run) { t.total = 0; t.left = 0; } renderTimers(); });
+  cool.addEventListener('input', () => { setting('cool', +cool.value); $('#tCoolVal').textContent = cool.value + ' мин'; const t = timers.find(x => x.id === 'cool'); if (!t.run) { t.total = 0; t.left = 0; } renderTimers(); });
+  hints.addEventListener('change', () => { setting('hints', hints.checked); el.note.style.display = hints.checked ? '' : 'none'; el.log.style.display = hints.checked ? '' : 'none'; });
   theme.addEventListener('change', () => window.dispatchEvent(new CustomEvent('mbm:theme', { detail:theme.value })));
 
   $('#tReset').addEventListener('click', () => {
     if (playing) cancelPlay = true;
-    panel = { program:1, weight:900, crust:'medium', delay:0 };
+    panel = { program:1, weight:900, crust:'medium', delay:0, stage:0, stageMin:0 };
     running = false;
     savePanel();
     el.bar.style.width = '0%';
@@ -384,7 +396,7 @@ export function initPanel() {
   el.log.style.display = s.hints ? '' : 'none';
   renderTimers();
   lcd();
-  log('Пульт готов. По умолчанию: 900 г, средняя корочка, программа 1, 03:00.');
+  log('Пульт готов. Кнопки как на приборе: Меню, Время, Старт/Стоп, Настройка, Размер, Корочка.');
   setInterval(tickTimers, 250);
 }
 
