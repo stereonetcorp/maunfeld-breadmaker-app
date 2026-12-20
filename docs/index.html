@@ -3,26 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Пекарня MBM-900 — рецепты и пульт хлебопечки</title>
-<meta name="description" content="Рецепты для хлебопечи MAUNFELD MBM-900PB/PW: какие кнопки нажимать, список покупок, таймеры, остывание хлеба.">
+<title>Пекарня MBM-900 — пульт, рецепты, список покупок</title>
 <meta name="theme-color" content="#F4E9D8">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{--bar:60px;--font:1;--r:16px;--rs:11px;--e:cubic-bezier(.22,.68,.32,1)}
+*{box-sizing:border-box}
+html{font-size:calc(15px*var(--font));scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);line-height:1.45;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body[data-theme=bread]{--bg:#F4E9D8;--sf:#FFFCF6;--sf2:#FBF3E6;--ink:#2A1A10;--mu:#7C6247;--ln:#E4D2B8;--ch:#F7EDDD;
+  --ac:#C2410C;--ac2:#F2A03D;--ac3:#7A4A22;--on:#FFF6EA;--ok:#4E7A2A;--wn:#D98200;--dg:#B3261E;--inf:#2F6FED;
+  --sc:rgb(42 22 8/.5);--gl:rgb(242 160 61/.5);--gr:.055;--m1:#F7C77B;--m2:#E8834A;--m3:#C9A227;
+  --lcd:linear-gradient(170deg,#cfe0bb,#a9bf92);--li:#1d2a14;--ld:#4a5c3a}
+body[data-theme=bun]{--bg:#FFF0EA;--sf:#FFFBF8;--sf2:#FFF4EE;--ink:#3B2233;--mu:#8A6274;--ln:#F3D9CF;--ch:#FFEEE7;
+  --ac:#D6336C;--ac2:#F59F00;--ac3:#8E5B9F;--on:#FFF7FA;--ok:#2F9E44;--wn:#E8850C;--dg:#D62828;--inf:#1C7ED6;
+  --sc:rgb(59 34 51/.48);--gl:rgb(245 159 0/.45);--gr:.045;--m1:#FFC9DE;--m2:#FFD8A8;--m3:#E5B8F0;
+  --lcd:linear-gradient(170deg,#d8e6c6,#b6c9a2);--li:#22301a;--ld:#4f6340}
+body[data-theme=light]{--bg:#EFF3F9;--sf:#FFF;--sf2:#F6F8FC;--ink:#101828;--mu:#5B6B84;--ln:#D7DFEA;--ch:#F2F6FC;
+  --ac:#1C7ED6;--ac2:#F59F00;--ac3:#6741D9;--on:#FFF;--ok:#2F9E44;--wn:#E8850C;--dg:#D62828;--inf:#0CA678;
+  --sc:rgb(16 24 40/.42);--gl:rgb(28 126 214/.35);--gr:.03;--m1:#BFD9FF;--m2:#FFE0A3;--m3:#D7C6FF;
+  --lcd:linear-gradient(170deg,#d3e2ee,#b3c6d6);--li:#14212c;--ld:#42596b}
+body[data-theme=dark]{--bg:#0D0A08;--sf:#191310;--sf2:#221A15;--ink:#F8F0E6;--mu:#A99381;--ln:#332721;--ch:#241B16;
+  --ac:#FF8A3D;--ac2:#FFC94D;--ac3:#E0705B;--on:#20120A;--ok:#79D06A;--wn:#FFB020;--dg:#FF6B6B;--inf:#5AA9FF;
+  --sc:rgb(0 0 0/.62);--gl:rgb(255 138 61/.38);--gr:.07;--m1:#7A2E12;--m2:#B4531A;--m3:#3B2A5A;
+  --lcd:linear-gradient(170deg,#1b2a16,#0f1a0c);--li:#B8F27A;--ld:#5f8a45}
+*{scrollbar-width:thin;scrollbar-color:var(--ac) var(--ch)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--ch);border-radius:99px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--ac),var(--ac3));border-radius:99px;border:2px solid var(--ch)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--ac2),var(--ac))}
+svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sp{position:absolute;width:0;height:0;overflow:hidden}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--ac);outline-offset:2px;border-radius:8px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.bl{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.5;mix-blend-mode:multiply}
+body[data-theme=dark] .bl{mix-blend-mode:screen;opacity:.4}
+.b1{background:radial-gradient(circle at 30% 30%,var(--m1),transparent 62%);top:-20vmax;left:-14vmax;animation:d1 34s var(--e) infinite alternate}
+.b2{background:radial-gradient(circle at 60% 40%,var(--m2),transparent 60%);bottom:-24vmax;right:-16vmax;animation:d2 41s var(--e) infinite alternate}
+.b3{background:radial-gradient(circle at 50% 50%,var(--m3),transparent 58%);top:36%;left:42%;width:38vmax;height:38vmax;animation:d3 28s var(--e) infinite alternate}
+@keyframes d1{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
+@keyframes d2{to{transform:translate3d(-7vmax,-5vmax,0) scale(1.1)}}
+@keyframes d3{to{transform:translate3d(-10vmax,6vmax,0) scale(.88)}}
+.gr{position:absolute;inset:-50%;opacity:var(--gr);mix-blend-mode:soft-light;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:60;display:flex;align-items:center;gap:8px;padding:0 10px;
+  background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:var(--on);flex:none;
+  background:linear-gradient(150deg,var(--ac2),var(--ac) 62%,var(--ac3));box-shadow:0 4px 12px -6px var(--gl)}
+.brand b{font-size:.92rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:5px;flex:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--ln);background:var(--sf2);
+  color:var(--ink);padding:7px 8px;border-radius:11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.16s var(--e)}
+.ib:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.ib:active:not(:disabled){transform:scale(.96)}
+.ib:disabled{opacity:.4;cursor:not-allowed}
+.fg{display:flex;gap:3px;padding:3px;border-radius:13px;background:var(--ch)}
+.fg .ib{border:0;background:var(--sf);min-width:30px}
+.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(140deg,var(--ac2),var(--ac));box-shadow:0 0 0 2px var(--sf),0 0 8px var(--gl)}
+.cart{background:linear-gradient(150deg,var(--ac),var(--ac3));color:var(--on);border-color:transparent}
+.cart:hover{color:var(--on);filter:brightness(1.08)}
+.badge{min-width:19px;padding:0 5px;border-radius:99px;background:var(--sf);color:var(--ac);font-size:.7rem;font-variant-numeric:tabular-nums}
+.cart.pop{animation:pop .34s var(--e)}
+@keyframes pop{40%{transform:scale(1.15) rotate(-3deg)}}
+.wrap{max-width:900px;margin:0 auto;padding:calc(var(--bar) + 10px) 10px 34px;display:flex;flex-direction:column;gap:11px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:11px;box-shadow:0 8px 24px -14px rgb(0 0 0/.3)}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--ac2),var(--ac),var(--ac3))}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ph h2{margin:0;font-size:.95rem;letter-spacing:-.01em}
+.ph span{font-size:.68rem;color:var(--mu);text-align:right}
+.lcd{background:var(--lcd);color:var(--li);border-radius:12px;padding:9px 10px;border:1px solid rgb(0 0 0/.18);
+  box-shadow:inset 0 2px 10px rgb(0 0 0/.22);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ind{display:flex;gap:8px;padding-bottom:9px;font-size:.58rem;color:var(--ld)}
+.ind span{position:relative;opacity:.4}
+.ind span.on{opacity:1;font-weight:800;color:var(--li)}
+.ind span.on:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);
+  border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--li)}
+.ind span.dim{opacity:.16}
+.ind .gap{flex:0 0 10px}
+.main{display:flex;align-items:baseline;gap:8px}
+.pn{font-size:1.4rem;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+.pname{flex:1;min-width:0;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;opacity:.85;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt{font-size:1.75rem;font-weight:700;letter-spacing:.04em;flex:none;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--li);opacity:.25}
+.lcd[data-run="1"] .dots i{animation:bk 1s steps(1) infinite}
+.lcd[data-run="1"] .dots i:last-child{animation-delay:.5s}
+@keyframes bk{50%{opacity:1}}
+.note{margin-top:6px;font-size:.63rem;line-height:1.35;color:var(--ld);min-height:2.4em}
+.prog{height:4px;border-radius:99px;background:rgb(0 0 0/.16);overflow:hidden;margin-top:5px}
+.prog i{display:block;height:100%;width:0;background:var(--li);transition:width .3s var(--e)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.key{padding:11px 4px;border-radius:12px;border:1px solid var(--ln);cursor:pointer;font:inherit;font-size:.74rem;font-weight:800;
+  color:var(--ink);background:linear-gradient(var(--sf2),var(--ch));box-shadow:0 2px 0 var(--ln);transition:.12s var(--e)}
+.key:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+.key:active:not(:disabled),.key.down{transform:translateY(2px);box-shadow:0 0 0 var(--ln)}
+.key:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.km{background:linear-gradient(150deg,var(--ac2),var(--ac));color:var(--on);border-color:transparent;box-shadow:0 2px 0 color-mix(in srgb,var(--ac) 60%,#000)}
+.km:hover:not(:disabled){color:var(--on);filter:brightness(1.08)}
+.ks{background:linear-gradient(150deg,var(--dg),color-mix(in srgb,var(--dg) 60%,#000));color:#fff;border-color:transparent;box-shadow:0 2px 0 color-mix(in srgb,var(--dg) 55%,#000)}
+.ks:hover:not(:disabled){color:#fff;filter:brightness(1.08)}
+.key.flash{animation:fl .42s var(--e)}
+@keyframes fl{45%{box-shadow:0 0 0 7px transparent;filter:brightness(1.3)}}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;border-radius:11px;border:1px solid transparent;
+  font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;transition:.16s var(--e);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.bs{background:linear-gradient(150deg,var(--ac),var(--ac3));color:var(--on);box-shadow:0 6px 16px -10px var(--gl)}
+.bs:hover{filter:brightness(1.08)}
+.bl2{background:var(--sf);border-color:var(--ln);color:var(--ink)}
+.bl2:hover{border-color:var(--ac);color:var(--ac)}
+.bg2{background:var(--ch);color:var(--ink)}
+.bg2:hover{background:color-mix(in srgb,var(--ac) 16%,var(--ch))}
+.bd{background:color-mix(in srgb,var(--dg) 14%,var(--sf));color:var(--dg);border-color:color-mix(in srgb,var(--dg) 35%,transparent)}
+.bd:hover{background:var(--dg);color:#fff}
+.mini{padding:6px 9px;font-size:.71rem}
+.hintrow{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:.74rem;cursor:pointer}
+.hintrow input{width:17px;height:17px;accent-color:var(--ac);flex:none}
+.log{margin:8px 0 0;padding-left:19px;font-size:.71rem;color:var(--mu);max-height:132px;overflow:auto}
+.log li{margin-bottom:4px}
+.log li b{color:var(--ink)}
+.log li.now{color:var(--ink)}
+.log li.now::marker{color:var(--ac)}
+.timers{display:grid;gap:8px}
+.tm{background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--tc);border-radius:var(--rs);padding:9px 10px}
+.tmh{display:flex;align-items:center;gap:7px}
+.tmh svg{color:var(--tc)}
+.tmh b{font-size:.76rem}
+.tmh .left{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tm p{margin:3px 0 7px;font-size:.67rem;color:var(--mu)}
+.tmc{display:flex;gap:5px}
+.tm.run{border-color:var(--tc);box-shadow:0 0 0 1px var(--tc)}
+.tm.done{animation:rg .7s var(--e) 2}
+@keyframes rg{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tmb{height:3px;border-radius:99px;background:var(--ch);overflow:hidden;margin-top:7px}
+.tmb i{display:block;height:100%;width:0;background:var(--tc);transition:width .4s linear}
+.progs{display:flex;flex-wrap:wrap;gap:6px}
+.pb{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:12px;border:1.5px solid var(--ln);
+  background:var(--sf);font:inherit;font-size:.73rem;font-weight:700;color:var(--ink);cursor:pointer}
+.pb b{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:7px;background:var(--ch);color:var(--mu);font-size:.7rem}
+.pb i{font-style:normal;font-size:.62rem;color:var(--mu);background:var(--ch);border-radius:99px;padding:1px 5px}
+.pb.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--sf))}
+.pb.on b{background:var(--ac);color:var(--on)}
+.pass{background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:var(--rs);padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.pass h3{margin:0;font-size:.86rem;display:flex;justify-content:space-between;gap:8px}
+.pass h3 span{color:var(--mu);font-weight:600;font-size:.72rem;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tg{font-size:.65rem;font-weight:700;border-radius:99px;padding:3px 8px;background:var(--ch);color:var(--mu)}
+.tg.y{background:color-mix(in srgb,var(--ok) 16%,var(--sf));color:var(--ok)}
+.tg.n{background:color-mix(in srgb,var(--dg) 12%,var(--sf));color:var(--dg);text-decoration:line-through}
+.tg.t{background:color-mix(in srgb,var(--ac2) 24%,var(--sf));color:var(--ink)}
+.pass p{margin:0;font-size:.72rem;color:var(--mu)}
+.bar2{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.search{flex:1 1 200px;display:flex;align-items:center;gap:6px;padding:0 9px;border:1px solid var(--ln);border-radius:11px;background:var(--sf2);min-width:0}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.search input{flex:1;min-width:0;border:0;background:none;padding:9px 0;font:inherit;font-size:.8rem;color:var(--ink)}
+.search input:focus{outline:none}
+.search svg{color:var(--mu)}
+select{padding:8px 9px;border-radius:11px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:inherit;font-size:.76rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;border:1.5px solid var(--ln);background:var(--sf);
+  font:inherit;font-size:.72rem;font-weight:700;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.chip .n{padding:0 5px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:.66rem}
+.chip.on .n{background:color-mix(in srgb,var(--on) 24%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:10px}
+.rc{position:relative;display:flex;flex-direction:column;gap:7px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);
+  padding:11px;box-shadow:0 6px 18px -14px rgb(0 0 0/.3);animation:rise .35s var(--e) both}
+.rc:before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:var(--r) var(--r) 0 0;background:var(--cc)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rc h3{margin:0;font-size:.94rem;line-height:1.25}
+.rtop{display:flex;align-items:center;gap:6px}
+.cat{padding:2px 8px;border-radius:99px;font-size:.63rem;font-weight:800;background:color-mix(in srgb,var(--cc) 15%,var(--sf));color:var(--cc)}
+.rp{display:flex;align-items:center;gap:6px;font-size:.71rem;color:var(--mu)}
+.rp b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:7px;background:var(--cc);color:var(--on);font-size:.7rem}
+.ing{margin:0;font-size:.72rem;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mac{display:flex;flex-direction:column;gap:3px}
+.macb{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--ch)}
+.macb i{height:100%}
+.macl{display:flex;flex-wrap:wrap;gap:6px;font-size:.63rem;color:var(--mu)}
+.macl span{display:inline-flex;align-items:center;gap:3px}
+.macl i{width:7px;height:7px;border-radius:2px}
+.ract{display:flex;gap:6px;margin-top:auto;padding-top:3px}
+.ract .btn{flex:1;padding:8px 6px;font-size:.72rem}
+.sq{flex:none!important;width:36px;padding:8px 0!important}
+.sq.on{background:var(--ac2);color:#2A1A10;border-color:transparent}
+.sq.in{background:var(--ok);color:#fff;border-color:transparent}
+.empty{padding:24px 16px;text-align:center;color:var(--mu);background:var(--sf);border:1px dashed var(--ln);border-radius:var(--r);font-size:.82rem}
+.foot{font-size:.68rem;color:var(--mu);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot p{margin:0;flex:1 1 260px}
+.scrim{position:fixed;inset:0;z-index:70;background:var(--sc);backdrop-filter:blur(3px);animation:fade .2s var(--e)}
+@keyframes fade{from{opacity:0}}
+.dw{position:fixed;z-index:80;top:0;right:0;height:100%;width:min(560px,100%);display:flex;flex-direction:column;background:var(--sf);
+  border-left:1px solid var(--ln);box-shadow:-20px 0 60px -30px rgb(0 0 0/.6);animation:sl .26s var(--e)}
+@keyframes sl{from{transform:translateX(20px);opacity:.6}}
+.dh{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--ln);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 14%,var(--sf)),var(--sf))}
+.dh h2{margin:0;font-size:.98rem;flex:1}
+.db{flex:1;overflow:auto;padding:11px;display:flex;flex-direction:column;gap:10px}
+.df{display:flex;flex-wrap:wrap;gap:6px;padding:10px 11px;border-top:1px solid var(--ln);background:var(--sf2)}
+.df .btn{flex:1 1 40%}
+.df .sq{flex:none}
+.h1{margin:0;font-size:1.14rem;line-height:1.2;letter-spacing:-.02em}
+.sub{margin:0;font-size:.74rem;color:var(--mu)}
+.blk{background:var(--sf2);border:1px solid var(--ln);border-radius:var(--rs);padding:10px}
+.blk h4{margin:0 0 8px;font-size:.72rem;text-transform:uppercase;letter-spacing:.02em;color:var(--mu);display:flex;align-items:center;gap:6px}
+.blk h4 svg{color:var(--ac)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-width:0;padding:8px 6px;border-radius:10px;border:1.5px solid var(--ln);background:var(--sf);
+  font:inherit;font-size:.73rem;font-weight:700;color:var(--mu);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.seg button:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.step{display:flex;align-items:center;gap:7px;margin-top:8px}
+.step .val{flex:1;text-align:center;font-size:.76rem;font-weight:700}
+.load{margin:0;padding:0;list-style:none;counter-reset:lo;display:flex;flex-direction:column;gap:4px}
+.load li{counter-increment:lo;display:flex;gap:8px;align-items:baseline;font-size:.79rem;padding:5px 6px;border-radius:8px;background:var(--sf)}
+.load li:before{content:counter(lo);flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:6px;background:var(--ch);color:var(--mu);font-size:.65rem;font-weight:800}
+.load li.home{opacity:.62}
+.load li.home .ln:after{content:" · есть дома";font-size:.63rem;color:var(--ok)}
+.la{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.press{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:7px}
+.press li{counter-increment:s;display:grid;grid-template-columns:21px 1fr;gap:8px;font-size:.78rem;align-items:start}
+.press li:before{content:counter(s);display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:var(--ac);color:var(--on);font-size:.68rem;font-weight:800}
+.press li.off:before{background:var(--ch);color:var(--mu)}
+.press li.off{color:var(--mu)}
+kbd{display:inline-flex;padding:2px 7px;margin:0 2px;border-radius:7px;font:inherit;font-size:.71rem;font-weight:800;
+  background:linear-gradient(var(--sf),var(--ch));border:1px solid var(--ln);box-shadow:0 1.5px 0 var(--ln);color:var(--ink)}
+kbd.m{background:linear-gradient(150deg,var(--ac2),var(--ac));color:var(--on);border-color:transparent}
+kbd.s{background:linear-gradient(150deg,var(--dg),color-mix(in srgb,var(--dg) 60%,#000));color:#fff;border-color:transparent}
+kbd.o{opacity:.55;text-decoration:line-through}
+.nt{display:flex;gap:8px;padding:9px 10px;border-radius:var(--rs);font-size:.75rem;line-height:1.4}
+.nt svg{margin-top:2px}
+.nt.ok{background:color-mix(in srgb,var(--ok) 13%,var(--sf));border-left:3px solid var(--ok)}
+.nt.warn{background:color-mix(in srgb,var(--wn) 14%,var(--sf));border-left:3px solid var(--wn)}
+.nt.info{background:color-mix(in srgb,var(--inf) 12%,var(--sf));border-left:3px solid var(--inf)}
+.nt.danger{background:color-mix(in srgb,var(--dg) 12%,var(--sf));border-left:3px solid var(--dg)}
+.guide p{margin:0 0 8px;font-size:.81rem}
+.guide ul,.guide ol{margin:0 0 8px;padding-left:18px;font-size:.81rem}
+.guide li{margin-bottom:5px}
+.guide h5{margin:12px 0 6px;font-size:.79rem;color:var(--ac)}
+.tl{margin:0 0 8px;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:66px 1fr;gap:9px;padding:7px 0;border-bottom:1px dashed var(--ln);font-size:.79rem}
+.tl li:last-child{border:0}
+.tl b{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ac);font-size:.72rem}
+.kv{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:6px 10px;font-size:.77rem;margin:0}
+.kv dt{color:var(--mu)}
+.kv dd{margin:0;font-weight:650}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.71rem;color:var(--mu)}
+.field input,.field textarea,.field select{width:100%;padding:8px 9px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:.8rem}
+.field textarea{resize:vertical;line-height:1.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pantry{display:flex;flex-wrap:wrap;gap:5px}
+.pc{padding:4px 9px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);font:inherit;font-size:.7rem;cursor:pointer;color:var(--mu)}
+.pc[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.addl{display:grid;grid-template-columns:1fr 84px auto;gap:6px}
+.addl input{padding:8px 9px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:inherit;font-size:.78rem;min-width:0}
+.ci{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:start;padding:9px;border:1px solid var(--ln);border-radius:var(--rs);margin-bottom:7px;background:var(--sf2)}
+.ci input{width:17px;height:17px;accent-color:var(--ok);margin-top:2px}
+.ci b{font-size:.81rem}
+.ci small{display:block;font-size:.67rem;color:var(--mu)}
+.ci.bought{opacity:.55}
+.ci.bought b{text-decoration:line-through}
+.toasts{position:fixed;z-index:120;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;
+  width:min(430px,calc(100% - 20px));pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--ac);
+  box-shadow:0 10px 30px -12px rgb(0 0 0/.4);font-size:.77rem;animation:up .24s var(--e);pointer-events:auto}
+.toast.ok{border-color:var(--ok)}.toast.warn{border-color:var(--wn)}.toast.danger{border-color:var(--dg)}
+.toast span{flex:1}
+.toast button{border:0;background:var(--ch);color:var(--ink);padding:5px 9px;border-radius:8px;font:inherit;font-size:.71rem;font-weight:700;cursor:pointer}
+.toast button:hover{background:var(--ac);color:var(--on)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:620px){
+  .bar{gap:6px;padding:0 8px}
+  .brand b{font-size:.86rem}
+  .ib{padding:6px 7px;font-size:.74rem}
+  .fg .ib{min-width:28px}
+  .grid{grid-template-columns:1fr}
+  .dw{width:100%}
+  .row4{grid-template-columns:1fr 1fr}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dd{margin-bottom:6px}
+  .pt{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body data-theme="bread" data-cat="all">
-
-<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<body data-theme="bread">
+<svg class="sp" aria-hidden="true"><defs>
 <symbol id="i-loaf" viewBox="0 0 24 24"><path d="M3 15c0-5 4-9 9-9s9 4 9 9"/><path d="M3 15h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 12.5 10.5 9M12 12l2.5-3.5M16 13l2-3"/></symbol>
 <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 4-6 0 3-1 5-4 6zM12 9c0-3-2-5-4-6 0 3 1 5 4 6zM12 14c0-3 2-4 4-5 0 3-1 4-4 5zM12 14c0-3-2-4-4-5 0 3 1 4 4 5z"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2l2.2 9.4A2 2 0 0 0 9.2 16h8.4a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="19" r="1.4"/><circle cx="18" cy="19" r="1.4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
-<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-<symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9 3h6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 18 12 8 18.5z"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
@@ -34,294 +314,625 @@
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 8h.01"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
-<symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9-5.2M18 13v3l2 2H7"/><path d="M10 20a2 2 0 0 0 4 0M4 4l16 16"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9-5.2M18 13v3l2 2H7"/><path d="M10 20a2 2 0 0 0 4 0M4 4l16 16"/></symbol>
 <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></symbol>
-<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></symbol>
-<symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M4 20h16"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13H8"/></symbol>
 <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 12a4 4 0 0 1 1-7.7A4 4 0 0 1 12 3a4 4 0 0 1 5 1.3A4 4 0 0 1 18 12z"/><path d="M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13H8"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></symbol>
-<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </defs></svg>
 
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-  <span class="grain"></span>
-</div>
+<div class="bg" aria-hidden="true"><span class="bl b1"></span><span class="bl b2"></span><span class="bl b3"></span><span class="gr"></span></div>
 
-<a class="skip" href="#catalog">К рецептам</a>
-
-<header class="appbar" id="appbar">
-  <a class="brand" href="#top">
-    <span class="brand-mark"><svg><use href="#i-loaf"/></svg></span>
-    <span class="brand-txt"><b>Пекарня MBM-900</b><small>MAUNFELD MBM-900PB / PW · 13 программ</small></span>
-  </a>
-  <div class="appbar-tools">
-    <button class="ib" id="soundBtn" type="button" aria-pressed="true" title="Звук таймеров"><svg><use href="#i-bell"/></svg></button>
-    <button class="ib" id="themeBtn" type="button" title="Тема оформления"><span class="theme-dot"></span><span id="themeName">Хлебная</span></button>
-    <div class="fontgrp" role="group" aria-label="Размер шрифта">
-      <button class="ib" id="fontDown" type="button" title="Уменьшить шрифт">A−</button>
-      <button class="ib" id="fontUp" type="button" title="Увеличить шрифт">A+</button>
-    </div>
-    <button class="ib cart" id="cartBtn" type="button" title="Список покупок">
-      <svg><use href="#i-cart"/></svg><span class="badge" id="cartCount">0</span>
-    </button>
+<header class="bar">
+  <div class="brand"><span class="mark"><svg><use href="#i-loaf"/></svg></span><b>Пекарня MBM-900</b></div>
+  <div class="tools">
+    <button class="ib" id="sound" type="button" aria-pressed="true" title="Звук"><svg><use href="#i-bell"/></svg></button>
+    <button class="ib" id="theme" type="button" title="Тема"><span class="dot"></span></button>
+    <div class="fg"><button class="ib" id="fdown" type="button" title="Меньше шрифт">A−</button><button class="ib" id="fup" type="button" title="Больше шрифт">A+</button></div>
+    <button class="ib cart" id="cartbtn" type="button" title="Список покупок"><svg><use href="#i-cart"/></svg><span class="badge" id="cnum">0</span></button>
   </div>
 </header>
 
-<div class="shell">
-
-  <aside class="rail" id="rail" aria-label="Пульт хлебопечки и таймеры">
-    <div class="rail-inner">
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Пульт хлебопечки</h2>
-          <span class="panel-sub" id="panelTarget">Свободный режим — нажимайте кнопки</span>
-        </div>
-
-        <div class="lcd" id="lcd" data-run="0">
-          <div class="lcd-ind" id="lcdInd">
-            <span data-i="light">светл.</span><span data-i="medium">средн.</span><span data-i="dark">темн.</span>
-            <span class="ind-gap"></span>
-            <span data-i="700">700 г</span><span data-i="900">900 г</span>
-          </div>
-          <div class="lcd-main">
-            <span class="lcd-prog" id="lcdProg">1</span>
-            <span class="lcd-name" id="lcdName">Основная</span>
-            <span class="lcd-time" id="lcdTime">3:00</span>
-            <span class="lcd-dots" id="lcdDots"><i></i><i></i></span>
-          </div>
-          <div class="lcd-note" id="lcdNote">Замес → расстойка → выпекание → подогрев 60 мин</div>
-          <div class="lcd-bar"><i id="lcdBar"></i></div>
-        </div>
-
-        <div class="keys-real">
-          <div class="keys-col">
-            <button class="key key-menu" data-key="menu" type="button">Меню</button>
-            <button class="key" data-key="time" type="button">Время</button>
-          </div>
-          <div class="keys-col">
-            <button class="key key-start" data-key="start" type="button">Старт/Стоп</button>
-            <button class="key" data-key="set" type="button">Настройка</button>
-          </div>
-        </div>
-        <div class="keys-real keys-bottom">
-          <button class="key" data-key="size" type="button">Размер</button>
-          <button class="key" data-key="crust" type="button">Корочка</button>
-        </div>
-
-          <label class="tool">
-            <span>Отложенный старт · <b id="tDelayVal">выкл</b></span>
-            <div class="stepper">
-              <button type="button" id="tDelayMinus" aria-label="Меньше">−</button>
-              <input id="tDelay" type="range" min="0" max="780" step="10" value="0" aria-label="Отложенный старт, минуты">
-              <button type="button" id="tDelayPlus" aria-label="Больше">+</button>
-            </div>
-          </label>
-
-          <label class="tool">
-            <span>Скорость показа · <b id="tSpeedVal">1.0×</b></span>
-            <input id="tSpeed" type="range" min="0.5" max="3" step="0.1" value="1">
-          </label>
-
-          <label class="tool">
-            <span>Подогрев · <b id="tWarmVal">60 мин</b></span>
-            <input id="tWarm" type="range" min="5" max="60" step="5" value="60">
-          </label>
-
-          <label class="tool">
-            <span>Остывание · <b id="tCoolVal">25 мин</b></span>
-            <input id="tCool" type="range" min="10" max="40" step="5" value="25">
-          </label>
-          <label class="tool tool-wide">
-            <span>Время программы на дисплее · <b id="tProgTimeVal">—:—</b></span>
-            <div class="stepper">
-              <button type="button" id="tProgTimeMinus" aria-label="Минус 5 минут">−</button>
-              <input id="tProgTime" type="range" min="10" max="300" step="5" value="180" aria-label="Длительность программы в минутах">
-              <button type="button" id="tProgTimePlus" aria-label="Плюс 5 минут">+</button>
-            </div>
-            <span class="pp-rec" id="tProgTimeHint">Время снято с дисплея твоей хлебопечки. Можно поправить — запомнится.</span>
-          </label>
-
-          <label class="tool tool-check">
-            <input id="tHints" type="checkbox" checked>
-            <span>Подсказки и журнал нажатий</span>
-          </label>
-
-          <label class="tool">
-            <span>Тема</span>
-            <select id="tTheme">
-              <option value="bread">Хлебная</option>
-              <option value="bun">Булочная</option>
-              <option value="light">Светлая</option>
-              <option value="dark">Тёмная</option>
-            </select>
-          </label>
-
-          <div class="tool tool-btns">
-            <button class="btn btn-ghost" id="tReset" type="button"><svg><use href="#i-reset"/></svg>Сброс</button>
-            <button class="btn btn-ghost" id="tRandom" type="button"><svg><use href="#i-dice"/></svg>Случайный</button>
-            <button class="btn btn-ghost" id="tCopy" type="button"><svg><use href="#i-copy"/></svg>Инструкция</button>
-            <button class="btn btn-solid" id="tPlay" type="button"><svg><use href="#i-play"/></svg>Показать нажатия</button>
-          </div>
-        </div>
-
-        <ol class="log" id="log" aria-live="polite"></ol>
-      </section>
-
-      <section class="timers" id="timers" aria-label="Таймеры пекарни"></section>
+<div class="wrap">
+  <section class="card panel">
+    <div class="ph"><h2>Пульт хлебопечки</h2><span id="target">Нажимай кнопки — как на приборе</span></div>
+    <div class="lcd" id="lcd" data-run="0">
+      <div class="ind" id="ind">
+        <span data-i="light">светл.</span><span data-i="medium">средн.</span><span data-i="dark">темн.</span>
+        <span class="gap"></span><span data-i="700">700 г</span><span data-i="900">900 г</span>
+      </div>
+      <div class="main"><span class="pn" id="pn">1</span><span class="pname" id="pname">Основная</span><span class="pt" id="ptime">3:00</span><span class="dots"><i></i><i></i></span></div>
+      <div class="note" id="lnote"></div>
+      <div class="prog"><i id="pbar"></i></div>
     </div>
-  </aside>
-
-  <main class="main" id="top">
-
-    <section class="hero">
-      <div class="hero-txt">
-        <p class="eyebrow"><svg><use href="#i-wheat"/></svg> Инструкция превращена в действия</p>
-        <h1>Что нажать,<br>чтобы хлеб получился</h1>
-        <p class="lead">Каждый рецепт заканчивается точной последовательностью кнопок: <b>МЕНЮ → КОРОЧКА → РАЗМЕР → ВРЕМЯ → СТАРТ/СТОП</b>. Плюс — когда доставать хлеб, сколько остывать и что не попадает в список покупок.</p>
-        <div class="hero-cta">
-          <button class="btn btn-solid" id="heroPlay" type="button"><svg><use href="#i-play"/></svg>Показать пример нажатий</button>
-          <button class="btn btn-line" id="heroCool" type="button"><svg><use href="#i-timer"/></svg>Когда доставать хлеб</button>
-        </div>
-      </div>
-      <dl class="stats" id="stats"></dl>
-    </section>
-    <nav class="progs" id="progs" aria-label="Программы хлебопечки"></nav>
-    <div class="passport" id="passport" hidden></div>
-
-    <section class="toolbar" id="catalog">
-      <div class="search">
-        <svg><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="Поиск: мука, кефир, программа 5, джем…" autocomplete="off" aria-label="Поиск рецептов">
-        <button class="ib tiny" id="qClear" type="button" hidden aria-label="Очистить поиск"><svg><use href="#i-close"/></svg></button>
-      </div>
-      <label class="sort">
-        <span>Сортировка</span>
-        <select id="sort">
-          <option value="custom">Мой порядок (перетаскивание)</option>
-          <option value="title">По названию</option>
-          <option value="program">По программе</option>
-          <option value="presses">Меньше нажатий</option>
-          <option value="cat">По разделу</option>
-        </select>
-      </label>
-      <div class="toolbar-btns">
-        <button class="btn btn-line" id="addBtn" type="button"><svg><use href="#i-plus"/></svg>Свой рецепт</button>
-        <button class="ib" id="exportBtn" type="button" title="Экспорт JSON" aria-label="Экспорт JSON"><svg><use href="#i-export"/></svg></button>
-        <button class="ib" id="importBtn" type="button" title="Импорт JSON" aria-label="Импорт JSON"><svg><use href="#i-import"/></svg></button>
-        <input id="importFile" type="file" accept="application/json" hidden>
-      </div>
-    </section>
-
-    <nav class="chips" id="chips" aria-label="Разделы"></nav>
-
-    <div class="views">
-      <div class="views-row" id="views"></div>
-      <button class="btn btn-mini btn-ghost" id="saveViewBtn" type="button"><svg><use href="#i-plus"/></svg>Сохранить вид</button>
-      <form class="viewform" id="viewForm" hidden>
-        <input id="viewName" type="text" placeholder="Название вида, напр. «Бюджет на неделю»" maxlength="40" required>
-        <button class="btn btn-solid btn-mini" type="submit">Сохранить</button>
-        <button class="btn btn-ghost btn-mini" id="viewCancel" type="button">Отмена</button>
-      </form>
+    <div class="keys" id="keys">
+      <button class="key km" data-key="menu" type="button">Меню</button>
+      <button class="key ks" data-key="start" type="button">Старт/Стоп</button>
+      <button class="key" data-key="time" type="button">Время</button>
+      <button class="key" data-key="set" type="button">Настройка</button>
+      <button class="key" data-key="size" type="button">Размер</button>
+      <button class="key" data-key="crust" type="button">Корочка</button>
     </div>
-
-    <div class="bulkbar" id="bulkbar" hidden>
-      <b id="bulkCount">0 выбрано</b>
-      <div class="bulk-actions">
-        <button class="btn btn-mini btn-line" id="bulkAll" type="button">Выбрать всё</button>
-        <button class="btn btn-mini btn-line" id="bulkCart" type="button"><svg><use href="#i-cart"/></svg>В список</button>
-        <button class="btn btn-mini btn-line" id="bulkFav" type="button"><svg><use href="#i-star"/></svg>В избранное</button>
-        <button class="btn btn-mini btn-danger" id="bulkDel" type="button"><svg><use href="#i-trash"/></svg>Удалить</button>
-        <button class="btn btn-mini btn-ghost" id="bulkClear" type="button">Снять</button>
-      </div>
+    <div class="acts">
+      <button class="btn bs" id="play" type="button"><svg><use href="#i-play"/></svg>Показать нажатия</button>
+      <button class="btn bg2 mini" id="reset" type="button"><svg><use href="#i-reset"/></svg>Сброс</button>
+      <button class="btn bg2 mini" id="rand" type="button"><svg><use href="#i-dice"/></svg>Случайный</button>
+      <button class="btn bg2 mini" id="cool" type="button"><svg><use href="#i-timer"/></svg>Когда доставать</button>
     </div>
+    <label class="hintrow"><input type="checkbox" id="hints" checked><span>Подсказки и журнал нажатий</span></label>
+    <ol class="log" id="log"></ol>
+  </section>
 
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden></p>
+  <section class="timers" id="timers"></section>
 
-    <footer class="foot">
-      <p>Данные рецептов — из инструкции MAUNFELD MBM-900PB/PW и проверенных домашних пропорций. КБЖУ — ориентировочный расчёт по ингредиентам. Ctrl+K — поиск, Ctrl+Z — отменить, Esc — закрыть.</p>
-      <div class="foot-btns">
-        <button class="btn btn-mini btn-ghost" id="restoreBtn" type="button" hidden>Вернуть встроенные</button>
-        <button class="btn btn-mini btn-ghost" id="wipeBtn" type="button">Сбросить приложение</button>
-      </div>
-    </footer>
-  </main>
+  <nav class="progs" id="progs" aria-label="Программы"></nav>
+  <div class="pass" id="pass"></div>
+
+  <section class="bar2">
+    <div class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Поиск: мука, кефир, джем…" autocomplete="off"><button class="ib" id="qx" type="button" hidden aria-label="Очистить" style="border:0;background:none;padding:4px"><svg><use href="#i-x"/></svg></button></div>
+    <select id="sort" aria-label="Сортировка">
+      <option value="prog">По программе</option><option value="title">По названию</option><option value="press">Меньше нажатий</option>
+    </select>
+    <button class="btn bl2 mini" id="add" type="button"><svg><use href="#i-plus"/></svg>Свой рецепт</button>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="Разделы"></nav>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+
+  <footer class="foot">
+    <p>Рецепты и порядок закладки — из инструкции MAUNFELD MBM-900PB/PW. Времена программ сняты с дисплея твоей хлебопечки.</p>
+    <button class="btn bg2 mini" id="restore" type="button" hidden>Вернуть встроенные</button>
+    <button class="btn bg2 mini" id="wipe" type="button">Сбросить всё</button>
+  </footer>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
 
-<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="drawer-head">
-    <span class="badge-cat" id="dCat"></span>
-    <button class="ib" id="dClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <div class="drawer-body" id="dBody"></div>
-  <div class="drawer-foot" id="dFoot"></div>
+<aside class="dw" id="dw" hidden role="dialog" aria-modal="true">
+  <div class="dh"><h2 id="dwtitle">Рецепт</h2><button class="ib" id="dwx" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="db" id="dwbody"></div>
+  <div class="df" id="dwfoot"></div>
 </aside>
 
-<aside class="drawer" id="editor" hidden role="dialog" aria-modal="true" aria-labelledby="eTitle">
-  <div class="drawer-head">
-    <h2 id="eTitle">Свой рецепт</h2>
-    <button class="ib" id="eClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <form class="drawer-body form" id="eForm">
-    <label class="field"><span>Название</span><input id="fTitle" type="text" maxlength="70" required placeholder="Напр. Хлеб на кефире с отрубями"></label>
-    <div class="field-row">
-      <label class="field"><span>Раздел</span><select id="fCat"><option value="home">Домашние</option><option value="expert">Экспертные (БЖУ)</option></select></label>
-      <label class="field"><span>Программа</span><select id="fProgram"></select></label>
+<aside class="dw" id="ed" hidden role="dialog" aria-modal="true">
+  <div class="dh"><h2 id="edtitle">Свой рецепт</h2><button class="ib" id="edx" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <form class="db" id="edform">
+    <label class="field"><span>Название</span><input id="et" type="text" maxlength="70" required placeholder="Хлеб на кефире с отрубями"></label>
+    <div class="row">
+      <label class="field"><span>Раздел</span><select id="ec"><option value="home">Домашние</option><option value="expert">Экспертные</option></select></label>
+      <label class="field"><span>Программа</span><select id="ep"></select></label>
     </div>
-    <div class="field-row">
-      <label class="field"><span>Вес</span><select id="fWeight"><option value="">Не выбирается</option><option value="700">700 г</option><option value="900">900 г</option></select></label>
-      <label class="field"><span>Отложенный старт</span><select id="fDelay"><option value="ok">Можно</option><option value="no">Нельзя (скоропортящееся)</option></select></label>
+    <div class="row">
+      <label class="field"><span>Вес</span><select id="ew"><option value="">Не выбирается</option><option value="700">700 г</option><option value="900">900 г</option></select></label>
+      <label class="field"><span>Отложенный старт</span><select id="ed2"><option value="ok">Можно</option><option value="no">Нельзя</option></select></label>
     </div>
-    <label class="field"><span>Ингредиенты — по строке «Название: количество»</span>
-      <textarea id="fIng" rows="8" required placeholder="Кефир: 250 мл&#10;Пшеничная мука: 480 г&#10;Соль: 1 ч. л.&#10;Дрожжи: 1,5 ч. л."></textarea>
-    </label>
-    <p class="form-hint" id="fParsed">0 ингредиентов</p>
-    <div class="field-row four">
-      <label class="field"><span>Ккал/100 г</span><input id="fK" type="number" min="0" max="900" step="1"></label>
-      <label class="field"><span>Белки</span><input id="fP" type="number" min="0" max="100" step="0.1"></label>
-      <label class="field"><span>Жиры</span><input id="fF" type="number" min="0" max="100" step="0.1"></label>
-      <label class="field"><span>Углеводы</span><input id="fC" type="number" min="0" max="150" step="0.1"></label>
+    <label class="field"><span>Ингредиенты — по строке «Название: количество», в порядке закладки</span><textarea id="ei" rows="8" required placeholder="Кефир: 250 мл&#10;Пшеничная мука: 480 г&#10;Соль: 1 ч. л.&#10;Дрожжи: 1,5 ч. л."></textarea></label>
+    <div class="row4">
+      <label class="field"><span>Ккал</span><input id="ek" type="number" min="0" max="900"></label>
+      <label class="field"><span>Белки</span><input id="ep2" type="number" min="0" max="100" step="0.1"></label>
+      <label class="field"><span>Жиры</span><input id="ef" type="number" min="0" max="100" step="0.1"></label>
+      <label class="field"><span>Углев.</span><input id="eu" type="number" min="0" max="150" step="0.1"></label>
     </div>
-    <label class="field"><span>Заметка / совет</span><textarea id="fNote" rows="3" maxlength="400" placeholder="Что важно помнить: температура, влажность теста, порядок закладки…"></textarea></label>
-    <div class="preview" id="fPreview"></div>
+    <label class="field"><span>Подсказка</span><textarea id="en" rows="3" maxlength="400"></textarea></label>
+    <div class="blk" id="edprev"></div>
   </form>
-  <div class="drawer-foot">
-    <button class="btn btn-ghost" id="eCancel" type="button">Отмена</button>
-    <button class="btn btn-solid" id="eSave" type="submit" form="eForm"><svg><use href="#i-check"/></svg>Сохранить рецепт</button>
-  </div>
+  <div class="df"><button class="btn bg2" id="edcancel" type="button">Отмена</button><button class="btn bs" id="edsave" type="submit" form="edform"><svg><use href="#i-check"/></svg>Сохранить</button></div>
 </aside>
 
-<aside class="drawer" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cTitle">
-  <div class="drawer-head">
-    <h2 id="cTitle">Список покупок</h2>
-    <button class="ib" id="cClose" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+<aside class="dw" id="ct" hidden role="dialog" aria-modal="true">
+  <div class="dh"><h2>Список покупок</h2><button class="ib" id="ctx" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="db">
+    <div class="blk"><h4><svg><use href="#i-home"/></svg>Всегда есть дома — не добавляем</h4><div class="pantry" id="pantry"></div></div>
+    <form class="addl" id="addform"><input id="addn" type="text" placeholder="Свой продукт" maxlength="50" required><input id="adda" type="text" placeholder="кол-во" maxlength="24"><button class="btn bs mini" type="submit" aria-label="Добавить"><svg><use href="#i-plus"/></svg></button></form>
+    <div id="cartlist"></div>
   </div>
-  <div class="drawer-body">
-    <div class="pantry">
-      <p class="pantry-title">Что всегда есть дома и не попадает в список</p>
-      <div class="pantry-chips" id="pantryChips"></div>
-    </div>
-    <form class="addline" id="addLineForm">
-      <input id="addLineName" type="text" placeholder="Добавить свой продукт" maxlength="50" required>
-      <input id="addLineAmount" type="text" placeholder="кол-во" maxlength="24">
-      <button class="btn btn-solid btn-mini" type="submit" aria-label="Добавить продукт"><svg><use href="#i-plus"/></svg></button>
-    </form>
-    <div id="cartList"></div>
-  </div>
-  <div class="drawer-foot">
-    <button class="btn btn-ghost" id="cClear" type="button"><svg><use href="#i-trash"/></svg>Очистить</button>
-    <button class="btn btn-solid" id="cCopy" type="button"><svg><use href="#i-copy"/></svg>Скопировать</button>
-  </div>
+  <div class="df"><button class="btn bd" id="ctclear" type="button"><svg><use href="#i-trash"/></svg>Очистить</button><button class="btn bs" id="ctcopy" type="button"><svg><use href="#i-copy"/></svg>Скопировать</button></div>
 </aside>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<noscript><p class="noscript">Приложению нужен включённый JavaScript.</p></noscript>
 
-<script type="module" src="app.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]})};
+var ic=function(i){return '<svg><use href="#'+i+'"/></svg>'};
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+var plural=function(n,a,b,c){var m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>1&&k<5?b:c};
+
+var P=[
+{n:1,name:'Основная',crust:1,size:1,delay:1,t:{700:173,900:180},rec:'Классика: 900 г и средняя корочка. Для сэндвичей — светлая.',desc:'Замес, расстойка и выпекание пшеничного хлеба.'},
+{n:2,name:'Ускоренная',crust:1,size:0,delay:1,t:{any:155},rec:'Размер не выбирается. Корочка средняя.',desc:'Быстрый хлеб на соде или разрыхлителе, мякиш плотнее.'},
+{n:3,name:'Французский',crust:1,size:1,delay:1,t:{700:220,900:230},rec:'Хруст — тёмная корочка, воздушность — средняя.',desc:'Удлинённая расстойка: хрустящая корочка, лёгкий мякиш.'},
+{n:4,name:'Экспресс',crust:1,size:0,delay:1,t:{any:125},rec:'Вода строго 40–50 °C. Размер не выбирается.',desc:'Самый быстрый режим, хлеб ниже и твёрже.'},
+{n:5,name:'Цельнозерновой',crust:1,size:1,delay:1,t:{700:217,900:225},rec:'Отложенный старт не ставь: зерну нужен предпрогрев.',desc:'Долгий предпрогрев, чтобы зерно набрало воду.'},
+{n:6,name:'Кекс',crust:1,size:0,delay:1,t:{any:110},rec:'Яйца с сахаром взбей заранее. Корочка средняя.',desc:'Работа на разрыхлителе или соде.'},
+{n:7,name:'Тесто',crust:0,size:0,delay:1,t:{any:90},rec:'Корочки и размера нет — только замес и расстойка.',desc:'Замес и расстойка без выпечки.'},
+{n:8,name:'Выпекание',crust:0,size:0,delay:1,t:{any:60},rec:'Старт 1:00. «Настройка» — этап, «Время» — +10 минут.',desc:'Только выпекание, время регулируется.'},
+{n:9,name:'Сэндвич',crust:1,size:1,delay:1,t:{700:180,900:185},rec:'Светлая корочка для тостов. Размер работает: 3:00 и 3:05.',desc:'Лёгкий мякиш и тонкая корочка.'},
+{n:10,name:'Джем',crust:0,size:0,delay:0,t:{any:90},rec:'Ни корочки, ни размера, ни отложенного старта.',desc:'Джем или мармелад.'},
+{n:11,name:'Замешивание',crust:0,size:0,delay:1,t:{any:25},rec:'25 минут замеса — дальше формуй сам.',desc:'Только замес.'},
+{n:12,name:'Безглютеновый',crust:1,size:1,delay:1,t:{700:170,900:175},rec:'В инструкции тут ржаной рецепт — но рожь содержит глютен!',desc:'Влажное тесто, один подъём, выпекание дольше.'},
+{n:13,name:'Ручной режим',crust:1,size:0,delay:1,t:{any:176},rec:'«Настройка» переключает этап, «Время» добавляет минуты.',desc:'Своя длительность замеса, расстойки, выпекания, подогрева.'}
+];
+var prog=function(n){for(var i=0;i<P.length;i++)if(P[i].n===+n)return P[i];return P[0]};
+var minutes=function(n,w){var p=prog(n);if(p.size&&w&&p.t[w]!=null)return p.t[w];if(p.t.any!=null)return p.t.any;var k=Object.keys(p.t);return k.length?p.t[k[0]]:null};
+var clock=function(m){return m==null?'—:—':Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+var hhmm=function(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+var finishAt=function(m){if(!m)return null;var d=new Date(Date.now()+m*60000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+var wLabel=function(n,w){var m=minutes(n,w);return m?w+' г · '+clock(m):w+' г'};
+
+var R=[
+{id:'m-basic',cat:'manual',kind:'bread',t:'Основной хлеб',p:1,w:[700,900],d:900,tags:['база','бюджет'],tip:'Дрожжи — в ямку в сухой муке, чтобы не коснулись воды и соли.',ing:{700:[['Вода','280 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1 ч. л. / 7 г'],['Сахар','2 ст. л. / 24 г'],['Пшеничная мука','3 стакана / 420 г'],['Дрожжи','1 ч. л. / 3 г']],900:[['Вода','340 мл'],['Масло','3 ст. л. / 36 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','3 ст. л. / 36 г'],['Пшеничная мука','3,5 стакана / 490 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-fast',cat:'manual',kind:'bread',t:'Ускоренный хлеб',p:2,w:[900],d:900,tags:['быстро'],tip:'Режим на соде или разрыхлителе: буханка ниже и плотнее — это норма.',ing:{900:[['Вода','320 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','2 ст. л. / 24 г'],['Пшеничная мука','3,5 стакана / 490 г'],['Дрожжи','2 ч. л. / 6 г']]}},
+{id:'m-french',cat:'manual',kind:'bread',t:'Французский хлеб',p:3,w:[700,900],d:900,tags:['хруст'],tip:'Тёмная корочка даёт хруст, средняя — воздушный мякиш.',ing:{700:[['Вода','280 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','1,5 ст. л. / 18 г'],['Пшеничная мука','3 стакана / 420 г'],['Дрожжи','1 ч. л. / 3 г']],900:[['Вода','340 мл'],['Масло','3 ст. л. / 36 г'],['Соль','2 ч. л. / 14 г'],['Сахар','2 ст. л. / 24 г'],['Пшеничная мука','3,5 стакана / 490 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-express',cat:'manual',kind:'bread',t:'Экспресс-хлеб',p:4,w:[700],d:700,tags:['самый быстрый'],tip:'Вода именно 40–50 °C: холодная не поднимет тесто, горячая убьёт дрожжи.',ing:{700:[['Вода 40–50 °C','270 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1 ч. л. / 7 г'],['Сахар','3 ст. л. / 36 г'],['Пшеничная мука','3 стакана / 420 г'],['Дрожжи','2 ч. л. / 6 г']]}},
+{id:'m-whole',cat:'manual',kind:'bread',t:'Цельнозерновой хлеб',p:5,w:[700,900],d:900,tags:['клетчатка'],warn:'Отложенный старт не рекомендуется: зерну нужен предпрогрев.',tip:'Муку не утрамбовывай в стакане — иначе тесто будет сухим.',ing:{700:[['Вода','260 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1 ч. л. / 7 г'],['Цельнозерновая мука','1 стакан / 110 г'],['Пшеничная мука','2 стакана / 280 г'],['Коричневый сахар','2 ст. л. / 18 г'],['Сухое молоко','2 ст. л. / 14 г'],['Дрожжи','1 ч. л. / 3 г']],900:[['Вода','340 мл'],['Масло','3 ст. л. / 36 г'],['Соль','2 ч. л. / 14 г'],['Цельнозерновая мука','2 стакана / 220 г'],['Пшеничная мука','2 стакана / 280 г'],['Коричневый сахар','2,5 ст. л. / 23 г'],['Сухое молоко','3 ст. л. / 21 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-choco',cat:'manual',kind:'cake',t:'Шоколадный кекс',p:6,w:[],perish:1,tags:['сладкое'],tip:'Яйца с сахаром взбей до стойкой пены отдельно, потом в форму. Разрыхлитель — последним.',ing:{base:[['Яйца','2 шт. / 120 г'],['Сахар','1/2 стакана / 100 г'],['Соль','1 ч. л. / 5 г'],['Какао-порошок','1/2 стакана / 100 г'],['Масло сливочное','3 ст. л. / 40 г'],['Молоко','1/3 стакана / 70 г'],['Пшеничная мука','2 стакана / 300 г'],['Разрыхлитель','1 ч. л. / 3 г'],['Ванилин','1/2 ч. л. / 2 г'],['Лимонная кислота','1/2 ч. л. / 2 г']]}},
+{id:'m-lemon',cat:'manual',kind:'cake',t:'Лимонный кекс',p:6,w:[],perish:1,tags:['цедра'],tip:'Снимай только жёлтую цедру: белая горчит. Сок — с жидкими ингредиентами.',ing:{base:[['Яйца','3 шт. / 150 г'],['Сахар','1 стакан / 200 г'],['Размягчённое масло','5 ст. л. / 70 г'],['Пшеничная мука','2,3 стакана / 320 г'],['Разрыхлитель','2,5 ч. л. / 8 г'],['Лимон (сок и цедра)','1 шт.']]}},
+{id:'m-dough',cat:'manual',kind:'dough',t:'Универсальное тесто',p:7,w:[],tags:['пицца','пирожки'],tip:'Программа не выпекает: после сигнала достань тесто, расстой 20–40 минут и в духовку.',ing:{base:[['Вода','360 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','2 ст. л. / 24 г'],['Пшеничная мука','4 стакана / 560 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-sand',cat:'manual',kind:'bread',t:'Сэндвич-хлеб',p:9,w:[700,900],d:900,tags:['тосты'],tip:'Размер переключается: 700 г → 3:00, 900 г → 3:05 (проверено на приборе).',ing:{700:[['Вода','270 мл'],['Масло или маргарин','1,5 ст. л. / ~20 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','1,5 ст. л. / 18 г'],['Сухое молоко','1,5 ст. л. / 10 г'],['Пшеничная мука','3 стакана / 480 г'],['Дрожжи','1 ч. л. / 3 г']],900:[['Вода','360 мл'],['Масло или маргарин','2 ст. л. / ~28 г'],['Соль','2 ч. л. / 14 г'],['Сахар','2 ст. л. / 24 г'],['Сухое молоко','2 ст. л. / 14 г'],['Пшеничная мука','4 стакана / 560 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-jam',cat:'manual',kind:'jam',t:'Джем или мармелад',p:10,w:[],tags:['десерт'],tip:'Сахар раствори в тёплой воде — кристаллы царапают покрытие. Крахмал разведи и влей тонкой струйкой.',ing:{base:[['Измельчённые фрукты или ягоды','4 стакана'],['Сахар','500 г'],['Крахмал','40 г']]}},
+{id:'m-rye',cat:'manual',kind:'rye',t:'Ржаной хлеб',p:12,w:[700,900],d:900,tags:['дозревание 2 ч'],warn:'Ржаная мука содержит глютен, хотя рецепт стоит под программой «Безглютеновый».',tip:'Горячий хлеб заверни в полотенце и оставь дозревать 2 часа — мякиш перестанет быть липким.',ing:{700:[['Вода','280 мл'],['Масло','2 ст. л. / 24 г'],['Соль','1 ч. л. / 7 г'],['Сахар','2 ст. л. / 24 г'],['Ржаная мука','3 стакана / 480 г'],['Дрожжи','1 ч. л. / 3 г']],900:[['Вода','340 мл'],['Масло','3 ст. л. / 36 г'],['Соль','1,5 ч. л. / 10 г'],['Сахар','2 ст. л. / 24 г'],['Ржаная мука','4 стакана / 560 г'],['Дрожжи','1 ч. л. / 3 г']]}},
+{id:'m-bake',cat:'manual',kind:'bake',t:'Режим «Выпекание»',p:8,w:[],mode:1,tags:['режим'],tip:'Довыпекание влажного кекса или хлеба. Замеса и расстойки нет.',ing:{base:[]}},
+{id:'m-knead',cat:'manual',kind:'knead',t:'Режим «Замешивание»',p:11,w:[],mode:1,tags:['режим'],tip:'Только замес 25 минут — для пельменей, лапши, лепёшек.',ing:{base:[]}},
+{id:'m-manual',cat:'manual',kind:'manual',t:'Ручной режим',p:13,w:[],mode:1,tags:['режим'],tip:'«Настройка» переключает этап, «Время» добавляет минуты к этапу.',ing:{base:[]}},
+{id:'h-kefir',cat:'home',kind:'bread',t:'Кефирный домашний',p:1,w:[900],d:900,perish:1,tags:['мягкий'],tip:'Кефир комнатной температуры. Тесто липковато — добавь 10–15 г муки.',ing:{900:[['Кефир','250 мл'],['Вода','100 мл'],['Растительное масло','24 г'],['Сахар','24 г'],['Соль','8 г'],['Пшеничная мука','480 г'],['Дрожжи','3 г']]}},
+{id:'h-potato',cat:'home',kind:'bread',t:'Картофельный эконом',p:1,w:[900],d:900,tags:['бюджет','остатки'],tip:'Пюре без молока и масла, остывшее. Воду лей не всю сразу — оставь 20 мл.',ing:{900:[['Картофельное пюре','150 г'],['Вода','210 мл'],['Растительное масло','20 г'],['Сахар','15 г'],['Соль','8 г'],['Пшеничная мука','450 г'],['Дрожжи','4 г']]}},
+{id:'h-milk',cat:'home',kind:'bread',t:'Молочный тостовый',p:9,w:[900],d:900,perish:1,tags:['завтрак'],tip:'Молоко и вода вместе 340 мл. Со свежим молоком отложенный старт не используй.',ing:{900:[['Молоко','220 мл'],['Вода','120 мл'],['Сливочное масло','30 г'],['Сахар','30 г'],['Соль','10 г'],['Пшеничная мука','500 г'],['Дрожжи','3 г']]}},
+{id:'h-onion',cat:'home',kind:'bread',t:'Луковый несладкий',p:1,w:[900],d:900,tags:['к супу'],tip:'Лук обжарь и полностью остуди, иначе он подогреет тесто.',ing:{900:[['Вода','260 мл'],['Обжаренный остывший лук','90 г'],['Растительное масло','15 г'],['Соль','7 г'],['Сахар','15 г'],['Пшеничная мука','480 г'],['Дрожжи','3 г']]}},
+{id:'h-buck',cat:'home',kind:'bread',t:'Гречневый домашний',p:1,w:[900],d:900,tags:['гречка'],tip:'Гречневую муку можно смолоть из крупы. Больше 100 г не бери — мякиш тяжелеет.',ing:{900:[['Вода','340 мл'],['Гречневая мука','100 г'],['Пшеничная мука','390 г'],['Растительное масло','20 г'],['Соль','8 г'],['Сахар','20 г'],['Дрожжи','4 г']]}},
+{id:'h-carrot',cat:'home',kind:'bread',t:'Морковный мягкий',p:1,w:[900],d:900,tags:['овощи'],tip:'Морковь натри мелко и отожми сок, иначе тесто мокрое.',ing:{900:[['Вода','240 мл'],['Тёртая морковь','100 г'],['Растительное масло','15 г'],['Сахар','25 г'],['Соль','7 г'],['Корица','0,5 ч. л.'],['Пшеничная мука','470 г'],['Дрожжи','4 г']]}},
+{id:'e-oat',cat:'expert',kind:'bread',t:'Овсяно-льняной бюджетный',p:5,w:[900],d:900,tags:['клетчатка','омега-3'],warn:'Отложенный старт не рекомендуется для цельнозерновой программы.',tip:'Лён слегка разомни. Если тесто сухое — добавь 10–15 мл воды: овсянка тянет влагу.',mac:{k:280,p:10,f:6,c:47},ing:{900:[['Вода','350 мл'],['Овсяные хлопья','70 г'],['Семена льна','20 г'],['Пшеничная мука','420 г'],['Растительное масло','20 г'],['Соль','8 г'],['Сахар','20 г'],['Дрожжи','4 г']]}},
+{id:'e-curd',cat:'expert',kind:'bread',t:'Творожный белковый',p:1,w:[900],d:900,perish:1,tags:['белок'],tip:'Творог отожми от сыворотки. Хороший способ использовать залежавшийся творог.',mac:{k:260,p:12,f:5,c:42},ing:{900:[['Творог 2–5%','150 г'],['Вода','190 мл'],['Растительное масло','15 г'],['Сахар','15 г'],['Соль','6 г'],['Пшеничная мука','450 г'],['Дрожжи','4 г']]}},
+{id:'e-bran',cat:'expert',kind:'bread',t:'Цельнозерновой с отрубями',p:5,w:[900],d:900,tags:['клетчатка'],tip:'Мякиш плотный. Режь полностью остывшим, иначе мнётся.',mac:{k:250,p:9,f:4,c:44},ing:{900:[['Вода','350 мл'],['Цельнозерновая мука','200 г'],['Пшеничная мука','300 г'],['Пшеничные отруби','20 г'],['Растительное масло','15 г'],['Соль','8 г'],['Сахар','18 г'],['Дрожжи','4 г']]}},
+{id:'e-dry',cat:'expert',kind:'bread',t:'Сэндвич на сухом молоке',p:9,w:[900],d:900,tags:['отложенный старт'],tip:'Сухое молоко вместо свежего — можно ставить на ночь.',mac:{k:285,p:10,f:6,c:47},ing:{900:[['Вода','350 мл'],['Сухое молоко','20 г'],['Растительное масло','24 г'],['Сахар','26 г'],['Соль','8 г'],['Пшеничная мука','500 г'],['Дрожжи','3 г']]}},
+{id:'e-rye',cat:'expert',kind:'rye',t:'Ржано-пшеничный с кориандром',p:12,w:[900],d:900,tags:['ароматный'],warn:'Содержит глютен: ржаная и пшеничная мука.',tip:'Кориандр разотри в ступке. После выпечки 2 часа в полотенце.',mac:{k:255,p:8,f:4,c:46},ing:{900:[['Вода','350 мл'],['Ржаная мука','220 г'],['Пшеничная мука','280 г'],['Растительное масло','15 г'],['Соль','8 г'],['Сахар','20 г'],['Кориандр молотый','1 ч. л.'],['Дрожжи','4 г']]}},
+{id:'e-gf',cat:'expert',kind:'bread',t:'Безглютеновый на псиллиуме',p:12,w:[900],d:900,tags:['без глютена'],tip:'Тесто как густая сметана — это правильно. Долго не месить, подъём один.',mac:{k:245,p:6,f:7,c:41},ing:{900:[['Тёплая вода','380 мл'],['Безглютеновая мучная смесь','450 г'],['Псиллиум','10 г'],['Сахар','20 г'],['Соль','6 г'],['Растительное масло','24 г'],['Яблочный уксус','5 мл'],['Дрожжи','6 г']]}}
+];
+
+var G=[
+{id:'g-cool',t:'Когда доставать хлеб и как остывать',lead:'Самый частый испорченный хлеб — тот, что остался в форме «до утра».',blocks:[
+{t:'tl',items:[['Сигнал','Выпекание закончено, печь сама включила подогрев до 60 минут.'],['2–3 сек','Нажми и удерживай СТАРТ/СТОП 2–3 секунды — подогрев выключен.'],['Сразу','Прихватками открой крышку, поверни форму против часовой стрелки и вынь вверх.'],['1 мин','Отдели хлеб от стенок лопаткой, переверни форму и извлеки буханку.'],['20–25 мин','Остуди на решётке вне формы. Только потом режь: горячий мякиш мнётся.'],['Крюк','Лопатку из дна достань крюком из комплекта, не руками.']]},
+{t:'h',x:'Нужно ли открывать крышку'},
+{t:'ul',items:['Во время работы — нет, особенно после последнего подъёма теста: буханка осядет.','После сигнала — да, открывай и сразу вынимай форму: под закрытой крышкой конденсат идёт обратно в хлеб.','При коде HHH — останови, отключи от сети, вынь форму и оставь крышку открытой до остывания.','Перед возвратом формы в корпус дай ей полностью остыть.']},
+{t:'nt',k:'warn',x:'Нижняя корочка твердеет именно от долгого лежания в форме. Не оставляй хлеб на подогреве все 60 минут.'},
+{t:'nt',k:'info',x:'Ржаной — исключение: горячим заверни в полотенце и оставь дозревать 2 часа.'},
+{t:'h',x:'Хранение готового хлеба'},
+{t:'ul',items:['В пакете или контейнере при комнатной температуре — около 3 суток.','В морозилке — не дольше 10 суток, нарежь перед заморозкой.','В холодильнике черствеет быстрее, чем при комнатной температуре.']}]},
+{id:'g-warm',t:'Подогрев, пауза и память 10 минут',blocks:[
+{t:'p',x:'Подогрев включается сам после выпекания и длится 60 минут. Отключается удержанием СТАРТ/СТОП 2–3 секунды.'},
+{t:'p',x:'Пауза — однократное нажатие СТАРТ/СТОП, настройки сохраняются. Если 10 минут ничего не нажимать, печь продолжит сама.'},
+{t:'p',x:'Память хранит настройки 10 минут при отключении света. Дольше — программу придётся запускать заново.'},
+{t:'nt',k:'info',x:'Если 20 секунд не нажимать кнопки, подсветка дисплея гаснет — печь при этом работает.'}]},
+{id:'g-order',t:'Порядок закладки: почему дрожжи последние',blocks:[
+{t:'ol',items:['Вода и другие жидкие (молоко, сок, кефир). Яйца считаются жидкостью.','Соль, сахар, масло или мягкий жир.','Мука — чтобы накрыла жидкость и не промокла целиком.','Дрожжи или разрыхлитель — в ямку в сухой муке, последними.']},
+{t:'nt',k:'danger',x:'Дрожжи не должны коснуться воды или соли до замеса: соль угнетает дрожжи, влага запускает брожение раньше времени.'},
+{t:'p',x:'Масло растопи или нарежь кубиками. Лопатку смажь маслом — её легче вынуть из хлеба.'}]},
+{id:'g-keys',t:'Когда кнопки молчат',lead:'Если кнопка не отвечает — это не поломка: в части программ она отключена.',blocks:[
+{t:'kv',items:[['КОРОЧКА не работает','Тесто · Выпекание · Джем · Замешивание'],['РАЗМЕР не работает','Ускоренная · Экспресс · Кекс · Тесто · Выпекание · Джем · Замешивание · Ручной режим'],['ВРЕМЯ недоступно','Джем'],['По умолчанию','900 г · средняя корочка · программа 1 · 3:00']]},
+{t:'nt',k:'info',x:'Сэндвич в инструкции указан как программа с неактивным размером, но на приборе кнопка работает: 700 г → 3:00, 900 г → 3:05.'},
+{t:'p',x:'Кнопка НАСТРОЙКА нужна в программах 8 и 13: она переключает этап, а ВРЕМЯ добавляет минуты.'}]},
+{id:'g-delay',t:'Отложенный старт до 13 часов',blocks:[
+{t:'p',x:'Кнопкой ВРЕМЯ выставляется время, через которое хлеб будет готов: длительность программы уже внутри.'},
+{t:'nt',k:'info',x:'Пример из инструкции: загрузил в 20:30, хочешь хлеб к 7:00 — выставь 10:30.'},
+{t:'ul',items:['Нельзя с яйцами, свежим молоком, кефиром, творогом, фруктами и овощами.','Для цельнозерновой программы не рекомендуется.','Для «Джем» недоступно.','Дрожжи — только в ямку в муке.']}]},
+{id:'g-temp',t:'Температура в комнате и остывший прибор',blocks:[
+{t:'p',x:'Рекомендованный диапазон 15–34 °C, в разделе неполадок — 16–34 °C. Жара и холод меняют размер буханки.'},
+{t:'ul',items:['После холода дай прибору постоять в комнате не меньше 2 часов.','Не ставь у батареи, на сквозняке и под прямым солнце.','Не запускай программу на неостывшем приборе — тесто переподнимется.','Вокруг корпуса не меньше 10 см, вентиляцию не закрывать.']}]},
+{id:'g-yeast',t:'Проверка дрожжей за 10 минут',blocks:[
+{t:'ol',items:['Стакан (~250 мл) тёплой воды не выше 38 °C.','Раствори 1 ч. л. сахара.','Всыпь 1 ст. л. дрожжей, оставь в тепле на 10 минут.','Пена и «шапка» — дрожжи живые. Ничего — меняй пачку.']},
+{t:'nt',k:'warn',x:'Вода выше 38 °C убивает дрожжи так же надёжно, как соль.'}]},
+{id:'g-measure',t:'Мерный стакан и ложка',blocks:[
+{t:'ul',items:['Жидкости — по меткам на стакане, смотри на уровне глаз.','Сухие — насыпай ложкой в стакан и сверяйся с метками.','Полная ложка — по верхний край, без горки.','Муку не утрамбовывай: плотный стакан даёт лишние 30–40 г.']},
+{t:'nt',k:'info',x:'Ошибка на 20–30 мл воды — главная причина того, что тесто растекается или не собирается в колобок.'}]},
+{id:'g-ing',t:'Что за что отвечает в тесте',blocks:[
+{t:'kv',items:[['Пшеничная в/с','Глютен даёт пышный пористый мякиш'],['Цельнозерновая','Больше клетчатки, буханка ниже и плотнее'],['Ржаная','Много клетчатки, но глютен есть'],['Разрыхлитель','Сода + кислота + крахмал, для кексов'],['Сода','Работает с кислым; без кислоты гаси уксусом'],['Сахар','Вкус, цвет корочки, питание дрожжей'],['Соль','Вкус, но избыток тормозит дрожжи'],['Яйца','Текстура, считаются жидкостью'],['Масло','Мягкость и более долгое хранение']]},
+{t:'nt',k:'warn',x:'Неразложившаяся сода даёт зеленоватый оттенок и неприятный вкус.'}]},
+{id:'g-clean',t:'Чистка формы и застрявшая лопатка',blocks:[
+{t:'p',x:'Перед чисткой отключи прибор от сети и дай полностью остыть.'},
+{t:'ul',items:['Форма: влажная ткань без абразивов, можно в посудомоечной машине, перед установкой высушить.','Лопатка не вынимается: залей горячей водой на 10–30 минут и тяни строго вверх.','Крышка и окно — влажная ткань.','Корпус не погружать в воду и не мыть под струёй.']},
+{t:'nt',k:'danger',x:'Абразивы и металлические лопатки убивают антипригарное покрытие. Только силикон или дерево.'}]},
+{id:'g-store',t:'Хранение прибора',blocks:[
+{t:'ul',items:['Убирай полностью остывший и протёртый насухо.','Ложку и лопатку храни внутри формы.','Крышка плотно закрыта.','Шнур не наматывай на корпус.','Место сухое, проветриваемое, без прямого солнца.']}]},
+{id:'g-trouble',t:'Частые проблемы',blocks:[
+{t:'kv',items:[['Хлеб не поднялся','Нет дрожжей / мало / горячая вода / дрожжи коснулись соли / холодно'],['Тесто переливается','Много воды или дрожжей'],['Тесто в крышку','Перебор муки, воды или дрожжей; жара'],['Крупные пустоты','Много воды или дрожжей, нет соли, неостывший прибор'],['Сильно крошится','Много клетчатки или масла, мало воды'],['Нижняя корка твёрдая','Хлеб долго лежал в форме'],['Мотор гудит, лопатка стоит','Форма вставлена неверно или теста слишком много']]},
+{t:'nt',k:'danger',x:'Тёмный дым — немедленно выключи, вынь вилку из розетки и обратись в сервис.'}]},
+{id:'g-codes',t:'Коды HHH / LLL / ERR',blocks:[
+{t:'kv',items:[['HHH','Слишком горячо. Останови, отключи, вынь форму, крышку оставь открытой до остывания.'],['LLL','Слишком холодно или неисправен нагреватель. Перезапусти; повторилось — сервис.'],['ERR','Нет сигнала датчика температуры. Сразу в сервис.']]},
+{t:'nt',k:'info',x:'HHH чаще всего ловят при выпечке второй буханки подряд: корпус ещё горячий.'}]},
+{id:'g-safe',t:'Безопасность коротко',blocks:[
+{t:'ul',items:['Устойчивая горизонтальная поверхность, не меньше 10 см от стены и края стола.','Розетка с заземлением, 220–240 В.','Не включай без установленной формы.','Форма и лопатка горячие — только прихватки.','Не закрывай вентиляцию, не лей жидкость в корпус.','Дети — только под присмотром.','Внешний таймер и дистанционное управление не предусмотрены.']}]},
+{id:'g-times',t:'Времена программ с дисплея',lead:'Снято с твоей хлебопечки: время зависит и от программы, и от веса.',blocks:[
+{t:'kv',items:[['1 Основная','700 г — 2:53 · 900 г — 3:00'],['2 Ускоренная','2:35'],['3 Французский','700 г — 3:40 · 900 г — 3:50'],['4 Экспресс','2:05'],['5 Цельнозерновой','700 г — 3:37 · 900 г — 3:45'],['6 Кекс','1:50'],['7 Тесто','1:30'],['8 Выпекание','1:00 (регулируется)'],['9 Сэндвич','700 г — 3:00 · 900 г — 3:05'],['10 Джем','1:30'],['11 Замешивание','0:25'],['12 Безглютеновый','700 г — 2:50 · 900 г — 2:55'],['13 Ручной режим','2:56 (регулируется)']]}]}
+];
+
+var PANTRY=['вода','соль','сахар','дрожжи','масло','маргарин','разрыхлитель','сода','ванилин','лимонная кислота','крахмал','корица'];
+var CATS={manual:'По инструкции',home:'Домашние',expert:'Экспертные',mine:'Мои рецепты',guide:'Справка'};
+var CC={manual:'var(--ac)',home:'var(--ac3)',expert:'var(--ok)',mine:'var(--ac2)',guide:'var(--inf)'};
+var THEMES=[['bread','Хлебная','#F4E9D8'],['bun','Булочная','#FFF0EA'],['light','Светлая','#EFF3F9'],['dark','Тёмная','#0D0A08']];
+var KEY='mbm900:v7';
+
+var def=function(){return{theme:'bread',font:1,sound:1,hints:1,program:0,weight:900,crust:'medium',delay:0,stage:0,stageMin:0,
+cat:'all',q:'',sort:'prog',fav:['m-basic','e-rye'],custom:[],hidden:[],list:[],added:[],pantry:PANTRY.slice(0,6)}};
+var S=def();
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in def())if(p[k]!==undefined)S[k]=p[k]}}catch(e){}
+var save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+var undoStack=[];
+var snap=function(l){undoStack.push({l:l,d:clone({list:S.list,added:S.added,custom:S.custom,hidden:S.hidden,fav:S.fav})});if(undoStack.length>20)undoStack.shift()};
+var undo=function(){var u=undoStack.pop();if(!u)return null;S.list=u.d.list;S.added=u.d.added;S.custom=u.d.custom;S.hidden=u.d.hidden;S.fav=u.d.fav;save();render();return u.l};
+
+var all=function(){return R.filter(function(r){return S.hidden.indexOf(r.id)<0}).concat(S.custom).concat(G.filter(function(g){return S.hidden.indexOf(g.id)<0}).map(function(g){return{id:g.id,cat:'guide',kind:'guide',t:g.t,lead:g.lead,blocks:g.blocks}}))};
+var byId=function(id){var a=all();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null};
+var ingOf=function(r,w){var b=r.ing||{};if(w&&b[w])return b[w];if(b.base)return b.base;var k=Object.keys(b)[0];return k?b[k]:[]};
+var isHome=function(n){var s=String(n).toLowerCase();return S.pantry.some(function(p){return s.indexOf(p)>=0})};
+
+function plan(r,w,delay){
+  var p=prog(r.p),steps=[],notes=[],prep=[],fin=[],i;
+  w=w||r.d||(r.w&&r.w[0])||null;
+  if(r.kind==='cake')prep.push('Яйца с сахаром взбей до стойкой пены, вылей в форму. Остальное — после, разрыхлитель последним.');
+  if(r.kind==='jam')prep.push('Фрукты измельчи. Сахар раствори в тёплой воде. Крахмал разведи и влей тонкой струйкой в разогретый джем.');
+  if(r.id==='m-express')prep.push('Нагрей воду до 40–50 °C.');
+  if(!r.mode){prep.push('Форму поверни по часовой стрелке до щелчка, надень лопатку (смажь маслом).');prep.push('Заложи жидкое → соль, сахар, масло → муку → дрожжи в ямку. Закрой крышку.')}
+  steps.push({k:null,x:'Включи печь в розетку. На дисплее: 900 г, средняя корочка, программа 1, 3:00.'});
+  var n=p.n-1;
+  steps.push({k:'menu',c:n,x:n?'Нажми МЕНЮ '+n+' '+plural(n,'раз','раза','раз')+' — на дисплее «'+p.n+'. '+p.name+'», время '+clock(minutes(p.n,w))+'.':'МЕНЮ не нажимай: программа 1 уже выбрана.'});
+  if(p.crust)steps.push({k:'crust',c:1,x:'Кнопкой КОРОЧКА выбери корочку: светлая → средняя → тёмная.'});
+  else steps.push({k:'crust',c:0,off:1,x:'КОРОЧКА в программе «'+p.name+'» неактивна — пропусти.'});
+  if(!p.size)steps.push({k:'size',c:0,off:1,x:'РАЗМЕР в программе «'+p.name+'» неактивен — пропусти.'});
+  else if(r.w&&r.w.length>1)steps.push({k:'size',c:1,x:'Кнопкой РАЗМЕР выбери '+w+' г — время станет '+clock(minutes(p.n,w))+'.'});
+  else steps.push({k:'size',c:0,x:'РАЗМЕР: оставь '+(w||900)+' г.'});
+  if(!p.delay)steps.push({k:'time',c:0,off:1,x:'ВРЕМЯ для «Джем» недоступно.'});
+  else if(delay)steps.push({k:'time',c:0,x:'Кнопкой ВРЕМЯ выставь '+hhmm(delay)+' — столько пройдёт до готового хлеба (максимум 13:00).'});
+  else steps.push({k:'time',c:0,x:'ВРЕМЯ не нажимай, если печёшь сразу. Для отложенного старта — до 13 часов.'});
+  if(p.n===8||p.n===13)steps.push({k:'set',c:0,x:'Кнопкой НАСТРОЙКА выбери этап, кнопкой ВРЕМЯ добавь ему минуты.'});
+  steps.push({k:'start',c:1,x:'Нажми СТАРТ/СТОП: короткий сигнал, мигают две точки — программа пошла.'});
+  var cnt=0;for(i=0;i<steps.length;i++)cnt+=steps[i].c||0;
+  if(r.kind==='dough'||r.kind==='knead'){fin.push('После сигнала удерживай СТАРТ/СТОП 2–3 секунды и достань тесто: программа не выпекает.');fin.push(r.kind==='dough'?'Сформуй изделия, расстой 20–40 минут под полотенцем, выпекай в духовке.':'Дай тесту отдохнуть 15–20 минут и работай вручную.')}
+  else if(r.kind==='jam'){fin.push('Разлей в сухие банки, остуди, убери в холодильник.');fin.push('Форму сразу залей тёплой водой — сироп засыхает быстро.')}
+  else if(r.kind==='bake'||r.kind==='manual'){fin.push('Проверь готовность шпажкой, при необходимости добавь 5–10 минут.');fin.push('Удерживай СТАРТ/СТОП 2–3 секунды, вынь форму прихватками против часовой стрелки.')}
+  else{fin.push('Сигнал — печь включила подогрев на 60 минут. Не оставляй хлеб в форме на весь подогрев.');fin.push('Удерживай СТАРТ/СТОП 2–3 секунды, чтобы выключить подогрев.');fin.push('Прихватками открой крышку, поверни форму против часовой стрелки, вынь вверх.');fin.push('Отдели хлеб от стенок, переверни форму, извлеки. Остуди 20–25 минут на решётке.');fin.push('Лопатку из дна достань крюком, не руками.');if(r.kind==='rye')fin.push('Ржаной горячим заверни в полотенце и оставь дозревать 2 часа.');if(r.kind==='cake')fin.push('Влажный кекс довыпеки на программе 8 ещё 5–10 минут.')}
+  if(r.warn)notes.push({k:'warn',x:r.warn});
+  if(r.perish)notes.push({k:'warn',x:'Скоропортящиеся ингредиенты — отложенный старт не используй.'});
+  if(r.id==='e-gf')notes.push({k:'info',x:'Безглютеновое тесто жиже обычного, поднимается один раз. Все ингредиенты — с маркировкой «без глютена».'});
+  if(!r.mode)notes.push({k:'ok',x:'Режь только после 20–25 минут остывания: горячий мякиш мнётся и кажется непропечённым.'});
+  return{p:p,w:w,prep:prep,steps:steps,fin:fin,notes:notes,cnt:cnt};
+}
+var planText=function(r,pl){var L=[r.t+' — программа '+pl.p.n+' «'+pl.p.name+'»'];if(pl.w)L.push('Вес: '+pl.w+' г · '+clock(minutes(pl.p.n,pl.w)));
+L.push('','Ингредиенты:');ingOf(r,pl.w).forEach(function(x){L.push('• '+x[0]+' — '+x[1])});
+if(pl.prep.length){L.push('','Подготовка:');pl.prep.forEach(function(t,i){L.push((i+1)+'. '+t)})}
+L.push('','Что нажимать:');pl.steps.forEach(function(s,i){L.push((i+1)+'. '+s.x)});
+L.push('','После сигнала:');pl.fin.forEach(function(t,i){L.push((i+1)+'. '+t)});return L.join('\n')};
+
+var audio=null;
+function tone(f,d,g,w){if(!S.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+var t=audio.currentTime+(w||0),o=audio.createOscillator(),v=audio.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);
+v.gain.linearRampToValueAtTime(g||.06,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+(d||.12));o.connect(v).connect(audio.destination);o.start(t);o.stop(t+(d||.12)+.02)}catch(e){}}
+var click=function(){tone(880,.05,.035)};
+var chime=function(){tone(784,.18,.07,0);tone(988,.18,.06,.16);tone(1319,.34,.05,.32)};
+
+function toast(x,k,act){var t=document.createElement('div');t.className='toast '+(k||'');
+t.innerHTML=ic(k==='danger'?'i-warn':k==='ok'?'i-check':'i-info')+'<span>'+esc(x)+'</span>';
+if(act){var b=document.createElement('button');b.type='button';b.textContent=act.l;b.onclick=function(){act.f();t.remove()};t.appendChild(b)}
+$('#toasts').appendChild(t);setTimeout(function(){t.style.transition='opacity .25s,transform .25s';t.style.opacity='0';t.style.transform='translateY(8px)';setTimeout(function(){t.remove()},260)},act?7000:3400)}
+var undoToast=function(x){toast(x,'warn',{l:'Отменить',f:function(){undo()}})};
+
+var TM=[{id:'warm',l:'Подогрев',h:'Печь держит хлеб тёплым. Лучше вынуть раньше.',c:'var(--wn)',total:3600,left:3600,run:0},
+{id:'cool',l:'Остывание',h:'Хлеб на решётке вне формы. Потом можно резать.',c:'var(--ok)',total:1500,left:1500,run:0},
+{id:'rye',l:'Ржаной в полотенце',h:'Дозревание ржаного хлеба — 2 часа.',c:'var(--ac3)',total:7200,left:7200,run:0}];
+var mmss=function(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function renderTimers(){var box=$('#timers');box.innerHTML='';TM.forEach(function(t){var d=document.createElement('div');
+d.className='tm'+(t.run?' run':'');d.style.setProperty('--tc',t.c);
+d.innerHTML='<div class="tmh">'+ic('i-timer')+'<b>'+t.l+'</b><span class="left">'+mmss(Math.ceil(t.left))+'</span></div><p>'+t.h+'</p>'+
+'<div class="tmc"><button class="ib" data-t="'+t.id+'" data-a="go" title="Старт/пауза">'+ic(t.run?'i-pause':'i-play')+'</button>'+
+'<button class="ib" data-t="'+t.id+'" data-a="rs" title="Сброс">'+ic('i-reset')+'</button>'+
+'<button class="ib" data-t="'+t.id+'" data-a="m">−5</button><button class="ib" data-t="'+t.id+'" data-a="p">+5</button></div>'+
+'<div class="tmb"><i style="width:'+((1-t.left/t.total)*100)+'%"></i></div>';
+box.appendChild(d);t.node=d})}
+setInterval(function(){var dirty=0;TM.forEach(function(t){if(!t.run||!t.node)return;t.left=Math.max(0,t.left-.25);
+t.node.querySelector('.left').textContent=mmss(Math.ceil(t.left));t.node.querySelector('.tmb i').style.width=((1-t.left/t.total)*100)+'%';
+if(t.left<=0){t.run=0;dirty=1;chime();t.node.classList.add('done');setTimeout(function(){t.node&&t.node.classList.remove('done')},1500);
+toast(t.id==='warm'?'Подогрев закончился — вынимай хлеб из формы.':t.id==='cool'?'Хлеб остыл. Можно резать.':'Ржаной дозрел — снимай полотенце.','ok')}});
+if(dirty)renderTimers()},250);
+function startTimer(id){var t=TM.filter(function(x){return x.id===id})[0];if(!t)return;t.left=t.total;t.run=1;renderTimers();toast('Таймер «'+t.l+'» запущен','ok')}
+
+var running=0,playing=0,cancel=0;
+function lcd(){var p=prog(S.program||1),m=minutes(p.n,p.size?S.weight:null),fin=finishAt(S.delay||m);
+$('#pn').textContent=p.n;$('#pname').textContent=p.name;
+$('#ptime').textContent=S.delay?hhmm(S.delay):((p.n===8||p.n===13)&&S.stageMin?hhmm(S.stageMin):clock(m));
+$('#lnote').textContent=running?'Программа идёт: на дисплее мигают две точки':
+(p.n===8||p.n===13)?'Этап: '+['замешивание','расстойка','выпекание','подогрев'][S.stage]+'. НАСТРОЙКА — следующий этап, ВРЕМЯ — +10 минут.':
+(m!=null?'Длительность '+clock(m)+(fin?' · если нажать СТАРТ сейчас, хлеб готов к '+fin:''):p.desc);
+$('#lcd').dataset.run=running?'1':'0';
+Array.prototype.forEach.call($('#ind').querySelectorAll('[data-i]'),function(s){var k=s.dataset.i,cr=['light','medium','dark'].indexOf(k)>=0;
+var on=cr?(p.crust&&k===S.crust):(p.size&&k===String(S.weight));s.classList.toggle('on',!!on);s.classList.toggle('dim',cr?!p.crust:!p.size)});
+var dis={menu:playing,crust:playing||!p.crust,size:playing||!p.size,time:playing||(!p.delay&&!(p.n===8||p.n===13)),set:playing,start:playing};
+Array.prototype.forEach.call($('#keys').querySelectorAll('[data-key]'),function(b){b.disabled=!!dis[b.dataset.key]});
+$('#play').innerHTML=ic(playing?'i-pause':'i-play')+(playing?'Остановить показ':'Показать нажатия');
+$('#lnote').style.display=S.hints?'':'none';$('#log').style.display=S.hints?'':'none'}
+function log(x){var li=document.createElement('li');li.innerHTML=x;li.className='now';$('#log').prepend(li);
+while($('#log').children.length>24)$('#log').lastElementChild.remove()}
+function press(k,silent){var p=prog(S.program||1),b=$('#keys').querySelector('[data-key="'+k+'"]');
+if(b){b.classList.add('down','flash');setTimeout(function(){b.classList.remove('down','flash')},220)}
+if(!silent)click();
+if(k==='menu'){S.program=(S.program||1)%13+1;S.stage=0;S.stageMin=0;var n=prog(S.program);
+log('<b>МЕНЮ</b> → '+n.n+'. '+esc(n.name)+' · '+clock(minutes(n.n,n.size?S.weight:null)));if(!silent&&!playing){save();render()}}
+if(k==='crust'){if(!p.crust){log('КОРОЧКА неактивна в этой программе');return}var o=['light','medium','dark'];S.crust=o[(o.indexOf(S.crust)+1)%3];
+log('<b>КОРОЧКА</b> → '+({light:'светлая',medium:'средняя',dark:'тёмная'})[S.crust])}
+if(k==='size'){if(!p.size){log('РАЗМЕР неактивен в этой программе');return}S.weight=S.weight===900?700:900;
+log('<b>РАЗМЕР</b> → '+S.weight+' г · '+clock(minutes(p.n,S.weight)))}
+if(k==='time'){if(p.n===8||p.n===13){S.stageMin=S.stageMin>=180?0:S.stageMin+10;log('<b>ВРЕМЯ</b> → этап '+hhmm(S.stageMin))}
+else if(!p.delay){log('ВРЕМЯ недоступно для «Джем»')}else{S.delay=S.delay>=780?0:S.delay+30;log('<b>ВРЕМЯ</b> → отложенный старт '+hhmm(S.delay))}}
+if(k==='set'){if(p.n===8||p.n===13){S.stage=(S.stage+1)%4;S.stageMin=0;log('<b>НАСТРОЙКА</b> → этап «'+['замешивание','расстойка','выпекание','подогрев'][S.stage]+'»')}
+else log('НАСТРОЙКА работает в программах 8 и 13 — там она переключает этапы')}
+if(k==='start'){running=!running;log(running?'<b>СТАРТ/СТОП</b> → программа запущена':'<b>СТАРТ/СТОП</b> → остановлена')}
+save();lcd()}
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+async function play(r,w){if(playing){cancel=1;return}
+r=r||byId(openId);if(!r||r.kind==='guide'){toast('Открой рецепт, чтобы показать нажатия','warn');return}
+var pl=plan(r,w||openW||r.d,S.delay);playing=1;cancel=0;running=0;S.program=1;S.crust='medium';S.weight=900;S.stage=0;S.stageMin=0;
+$('#log').innerHTML='';$('#pbar').style.width='0%';lcd();log('Показ: <b>'+esc(r.t)+'</b>');
+$('#target').textContent=r.t;
+for(var i=0;i<pl.steps.length;i++){if(cancel)break;var s=pl.steps[i];$('#pbar').style.width=Math.round((i+1)/pl.steps.length*100)+'%';
+if(s.off){var b=$('#keys').querySelector('[data-key="'+s.k+'"]');if(b){b.classList.add('flash');setTimeout(function(){b.classList.remove('flash')},420)}log('Кнопка неактивна — пропускаем')}
+else if(s.k==='menu'){for(var j=0;j<(s.c||0);j++){if(cancel)break;press('menu',1);await wait(200)}if(!s.c)log('МЕНЮ не нужен — программа 1 уже выбрана')}
+else if(s.k==='crust')press('crust',1);
+else if(s.k==='size'){var want=pl.w||900;if(S.weight!==want)press('size',1);else log('РАЗМЕР: оставляем '+want+' г')}
+else if(s.k==='start'){press('start',1);tone(660,.16,.05)}
+log(esc(s.x));lcd();await wait(620)}
+var c=cancel;playing=0;cancel=0;$('#pbar').style.width=c?'0%':'100%';
+if(c)log('Показ остановлен');else{log('Готово. После сигнала: СТАРТ/СТОП 2–3 секунды, форма прихватками, остывание 20–25 минут.');chime()}
+lcd()}
+
+var openId=null,openW=null,openC='medium',openD=0,editId=null,lastFocus=null;
+function closeAll(){$('#dw').hidden=true;$('#ed').hidden=true;$('#ct').hidden=true;$('#scrim').hidden=true;document.body.style.overflow='';
+openId=null;editId=null;$('#target').textContent='Нажимай кнопки — как на приборе';if(lastFocus&&lastFocus.focus)lastFocus.focus();lastFocus=null}
+function show(sel){lastFocus=document.activeElement;$('#dw').hidden=true;$('#ed').hidden=true;$('#ct').hidden=true;$(sel).hidden=false;$('#scrim').hidden=false;document.body.style.overflow='hidden'}
+
+function visible(){var q=S.q.trim().toLowerCase();
+var list=all().filter(function(r){var c=r.cat||'manual';
+if(S.program){if(c==='guide')return false;if((r.p||0)!==S.program)return false}
+if(S.cat==='fav')return c!=='guide'&&S.fav.indexOf(r.id)>=0;
+if(S.cat!=='all'&&c!==S.cat)return false;
+if(!q)return true;
+var hay=[r.t,r.p?prog(r.p).name:'',String(r.p||''),(r.tags||[]).join(' '),r.tip||'',r.lead||'',
+Object.keys(r.ing||{}).map(function(k){return r.ing[k].map(function(x){return x.join(' ')}).join(' ')}).join(' '),
+JSON.stringify(r.blocks||'')].join(' ').toLowerCase();
+return hay.indexOf(q)>=0});
+var cmp={prog:function(a,b){return(a.p||99)-(b.p||99)||a.t.localeCompare(b.t,'ru')},
+title:function(a,b){return a.t.localeCompare(b.t,'ru')},
+press:function(a,b){return(a.cat==='guide'?0:plan(a,a.d).cnt)-(b.cat==='guide'?0:plan(b,b.d).cnt)||a.t.localeCompare(b.t,'ru')}}[S.sort];
+return list.sort(cmp)}
+
+function macBar(m){var tot=(m.p+m.f+m.c)||1;var seg=function(v,c){return '<i style="width:'+(v/tot*100)+'%;background:'+c+'"></i>'};
+return '<div class="mac"><div class="macb">'+seg(m.p,'var(--inf)')+seg(m.f,'var(--ac2)')+seg(m.c,'var(--ac)')+'</div>'+
+'<div class="macl"><span><i style="background:var(--inf)"></i>Б '+m.p+'</span><span><i style="background:var(--ac2)"></i>Ж '+m.f+'</span>'+
+'<span><i style="background:var(--ac)"></i>У '+m.c+'</span><span>'+m.k+' ккал/100 г</span></div></div>'}
+
+function renderProgs(){var cnt={};all().forEach(function(r){if(r.cat!=='guide')cnt[r.p]=(cnt[r.p]||0)+1});
+$('#progs').innerHTML='<button class="pb'+(S.program===0?' on':'')+'" type="button" data-p="0"><b>∗</b>Все программы</button>'+
+P.map(function(p){return '<button class="pb'+(S.program===p.n?' on':'')+'" type="button" data-p="'+p.n+'"><b>'+p.n+'</b>'+esc(p.name)+(cnt[p.n]?'<i>'+cnt[p.n]+'</i>':'')+'</button>'}).join('')}
+function renderPass(){var box=$('#pass');
+if(!S.program){var a=all();box.innerHTML='<h3>Пекарня MBM-900<span>'+a.filter(function(r){return r.cat!=='guide'}).length+' рецептов</span></h3>'+
+'<div class="tags"><span class="tg t">Избранных: '+S.fav.length+'</span><span class="tg t">В списке: '+S.list.filter(function(i){return!i.bought}).length+'</span><span class="tg t">Своих: '+S.custom.length+'</span></div>'+
+'<p>Выбери программу — покажу рецепты под неё, вес, корочку и точное время. Или нажимай МЕНЮ на пульте.</p>';return}
+var p=prog(S.program),recs=all().filter(function(r){return r.p===S.program&&r.cat!=='guide'});
+var dur=p.size?[700,900].map(function(w){return w+' г → '+clock(minutes(p.n,w))}).join(' · '):clock(minutes(p.n,null));
+var fin=finishAt(minutes(p.n,p.size?900:null));
+box.innerHTML='<h3>'+p.n+'. '+esc(p.name)+'<span>'+recs.length+' '+plural(recs.length,'рецепт','рецепта','рецептов')+'</span></h3>'+
+'<div class="tags"><span class="tg '+(p.size?'y':'n')+'">Размер: '+(p.size?'700 / 900 г':'не выбирается')+'</span>'+
+'<span class="tg '+(p.crust?'y':'n')+'">Корочка: '+(p.crust?'выбирается':'не выбирается')+'</span>'+
+'<span class="tg '+(p.delay?'y':'n')+'">Отложенный старт: '+(p.delay?'до 13 ч':'нет')+'</span></div>'+
+'<p>⏱ '+dur+(fin?' · начнёшь сейчас — готово к '+fin:'')+'</p><p>'+esc(p.rec)+'</p>'}
+function renderChips(){var a=all(),cnt={all:a.length,fav:S.fav.filter(function(id){return a.some(function(r){return r.id===id&&r.cat!=='guide'})}).length};
+Object.keys(CATS).forEach(function(c){cnt[c]=a.filter(function(r){return(r.cat||'manual')===c}).length});
+var items=[['all','Все','i-loaf'],['fav','Мои избранные','i-star']].concat(Object.keys(CATS).map(function(c){return[c,CATS[c],c==='guide'?'i-info':c==='home'?'i-home':c==='expert'?'i-chef':c==='mine'?'i-edit':'i-book']}));
+$('#chips').innerHTML=items.map(function(i){return '<button class="chip'+(S.cat===i[0]?' on':'')+'" type="button" data-c="'+i[0]+'">'+ic(i[2])+esc(i[1])+'<span class="n">'+(cnt[i[0]]||0)+'</span></button>'}).join('')}
+function card(r){var c=r.cat||'manual',g=c==='guide',p=r.p?prog(r.p):null,ing=ingOf(r,r.d),pl=g?null:plan(r,r.d);
+var d=document.createElement('article');d.className='rc';d.style.setProperty('--cc',CC[c]||'var(--ac)');
+var lead=r.lead||(r.blocks&&r.blocks[0]?(r.blocks[0].items?r.blocks[0].items[0][1]:r.blocks[0].x||''):'');
+d.innerHTML='<div class="rtop"><span class="cat">'+esc(CATS[c]||c)+'</span></div><h3>'+esc(r.t)+'</h3>'+
+(g?'<p class="ing">'+esc(lead)+'</p>':'<div class="rp"><b>'+p.n+'</b><span>'+esc(p.name)+'</span></div>')+
+'<div class="tags">'+(g?'<span class="tg">справка</span>':'<span class="tg t">'+pl.cnt+' '+plural(pl.cnt,'нажатие','нажатия','нажатий')+'</span>'+
+(r.w&&r.w.length?'<span class="tg">'+r.w.join(' / ')+' г</span>':'<span class="tg">вес не выбирается</span>'))+
+(r.tags||[]).slice(0,2).map(function(t){return '<span class="tg">'+esc(t)+'</span>'}).join('')+'</div>'+
+(g?'':'<p class="ing">'+(ing.length?esc(ing.map(function(x){return x[0]}).join(' · ')):'Режим хлебопечки — без ингредиентов')+'</p>')+
+(r.mac?macBar(r.mac):'')+
+'<div class="ract"><button class="btn bl2" type="button" data-open="'+r.id+'">'+(g?'Читать':'Открыть')+ic('i-chev')+'</button>'+
+(g?'':'<button class="btn bl2 sq'+(S.fav.indexOf(r.id)>=0?' on':'')+'" type="button" data-fav="'+r.id+'" title="В избранное">'+ic('i-star')+'</button>')+
+(g||!ing.length?'':'<button class="btn bl2 sq'+(S.added.indexOf(r.id)>=0?' in':'')+'" type="button" data-buy="'+r.id+'" title="В список покупок">'+ic(S.added.indexOf(r.id)>=0?'i-check':'i-cart')+'</button>')+'</div>';
+return d}
+function render(){document.body.dataset.theme=S.theme;document.documentElement.dataset.theme=S.theme;
+document.documentElement.style.setProperty('--font',S.font);
+var th=THEMES.filter(function(t){return t[0]===S.theme})[0]||THEMES[0];
+$('meta[name=theme-color]').setAttribute('content',th[2]);$('#theme').title='Тема: '+th[1];
+$('#sound').innerHTML=ic(S.sound?'i-bell':'i-mute');$('#sound').setAttribute('aria-pressed',String(!!S.sound));
+$('#fdown').disabled=S.font<=.85;$('#fup').disabled=S.font>=1.5;
+$('#hints').checked=!!S.hints;$('#q').value=S.q;$('#qx').hidden=!S.q;$('#sort').value=S.sort;
+renderProgs();renderPass();renderChips();
+var list=visible(),g=$('#grid');g.innerHTML='';var f=document.createDocumentFragment();
+list.forEach(function(r,i){var c=card(r);c.style.animationDelay=Math.min(i,12)*20+'ms';f.appendChild(c)});g.appendChild(f);
+var e=$('#empty');e.hidden=list.length>0;
+if(!list.length)e.textContent=S.cat==='fav'?'В избранном пусто. Нажми звёздочку на рецепте.':S.program?'Для программы '+S.program+' в этом разделе рецептов нет. Нажми «Все программы».':'Ничего не найдено.';
+$('#cnum').textContent=S.list.filter(function(i){return!i.bought}).length;
+$('#restore').hidden=!S.hidden.length;$('#restore').textContent='Вернуть встроенные ('+S.hidden.length+')';
+lcd();if(openId&&!$('#dw').hidden)renderRecipe();if(!$('#ct').hidden)renderCart()}
+
+function pressHTML(pl){var L={menu:'МЕНЮ',crust:'КОРОЧКА',size:'РАЗМЕР',time:'ВРЕМЯ',set:'НАСТРОЙКА',start:'СТАРТ/СТОП'};
+return '<ol class="press">'+pl.steps.map(function(s){var k=s.k?'<kbd class="'+(s.off?'o':s.k==='menu'?'m':s.k==='start'?'s':'')+'">'+L[s.k]+(s.c>1?' ×'+s.c:'')+'</kbd>':'';
+return '<li class="'+(s.off?'off':'')+'"><span>'+k+' '+esc(s.x)+'</span></li>'}).join('')+'</ol>'}
+function renderRecipe(){var r=byId(openId);if(!r){closeAll();return}
+var c=r.cat||'manual',g=c==='guide';$('#dwtitle').textContent=g?'Справка':'Рецепт';
+var body=$('#dwbody'),foot=$('#dwfoot');
+if(g){body.innerHTML='<h3 class="h1">'+esc(r.t)+'</h3>'+(r.lead?'<p class="sub">'+esc(r.lead)+'</p>':'')+'<div class="guide">'+
+r.blocks.map(function(b){if(b.t==='p')return '<p>'+esc(b.x)+'</p>';if(b.t==='h')return '<h5>'+esc(b.x)+'</h5>';
+if(b.t==='ul')return '<ul>'+b.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>';
+if(b.t==='ol')return '<ol>'+b.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ol>';
+if(b.t==='kv')return '<dl class="kv">'+b.items.map(function(i){return '<dt>'+esc(i[0])+'</dt><dd>'+esc(i[1])+'</dd>'}).join('')+'</dl>';
+if(b.t==='tl')return '<ul class="tl">'+b.items.map(function(i){return '<li><b>'+esc(i[0])+'</b><span>'+esc(i[1])+'</span></li>'}).join('')+'</ul>';
+if(b.t==='nt')return '<div class="nt '+b.k+'">'+ic(b.k==='danger'?'i-warn':b.k==='ok'?'i-check':'i-info')+'<span>'+esc(b.x)+'</span></div>';return ''}).join('')+'</div>';
+foot.innerHTML='<button class="btn bl2" type="button" data-timer="cool">'+ic('i-timer')+'Таймер остывания</button><button class="btn bs" type="button" data-close="1">'+ic('i-check')+'Понятно</button>';return}
+var p=prog(r.p),pl=plan(r,openW,openD),ing=ingOf(r,openW);
+body.innerHTML='<h3 class="h1">'+esc(r.t)+'</h3><p class="sub">'+p.n+'. '+esc(p.name)+' · '+pl.cnt+' '+plural(pl.cnt,'нажатие','нажатия','нажатий')+' до запуска</p>'+
+'<div class="blk"><h4>'+ic('i-reset')+'Вес и корочка</h4><div class="seg" id="segw">'+
+((r.w&&r.w.length)?r.w.map(function(w){return '<button type="button" data-w="'+w+'" aria-pressed="'+(w===openW)+'">'+wLabel(p.n,w)+'</button>'}).join(''):'<button type="button" disabled>вес не выбирается</button>')+'</div>'+
+'<div class="seg" id="segc" style="margin-top:6px">'+(p.crust?['light','medium','dark'].map(function(x){return '<button type="button" data-c="'+x+'" aria-pressed="'+(x===openC)+'">'+({light:'Светлая',medium:'Средняя',dark:'Тёмная'})[x]+'</button>'}).join(''):'<button type="button" disabled>корочка не выбирается</button>')+'</div>'+
+'<div class="step"><button class="btn bl2 mini" type="button" data-d="-30"'+(p.delay?'':' disabled')+'>−30 мин</button><span class="val">Отложенный старт: '+(p.delay?(openD?hhmm(openD):'выкл'):'недоступен')+'</span><button class="btn bl2 mini" type="button" data-d="30"'+(p.delay?'':' disabled')+'>+30 мин</button></div>'+
+'<p class="sub" style="margin-top:7px">'+esc(p.rec)+'</p></div>'+
+(ing.length?'<div class="blk"><h4>'+ic('i-wheat')+'Порядок закладки'+(openW?' · '+openW+' г':'')+'</h4><ol class="load">'+
+ing.map(function(x){return '<li class="'+(isHome(x[0])?'home':'')+'"><span class="ln">'+esc(x[0])+'</span><span class="la">'+esc(x[1])+'</span></li>'}).join('')+
+'</ol><p class="sub" style="margin-top:7px">Дрожжи — последними, в ямку в сухой муке.</p></div>':
+'<div class="nt info">'+ic('i-info')+'<span>Это режим хлебопечки: ингредиенты не задаются.</span></div>')+
+(r.tip?'<div class="nt ok">'+ic('i-chef')+'<span>'+esc(r.tip)+'</span></div>':'')+
+(r.mac?'<div class="blk"><h4>'+ic('i-chef')+'БЖУ на 100 г</h4>'+macBar(r.mac)+'</div>':'')+
+(pl.prep.length?'<div class="blk"><h4>'+ic('i-wheat')+'Подготовка</h4><ol class="press">'+pl.prep.map(function(t){return '<li><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div>':'')+
+'<div class="blk"><h4>'+ic('i-play')+'Что нажимать</h4>'+pressHTML(pl)+'</div>'+
+'<div class="blk"><h4>'+ic('i-timer')+'После сигнала</h4><ol class="press">'+pl.fin.map(function(t){return '<li><span>'+esc(t)+'</span></li>'}).join('')+'</ol>'+
+'<div class="acts"><button class="btn bl2 mini" type="button" data-timer="warm">'+ic('i-timer')+'Подогрев</button><button class="btn bl2 mini" type="button" data-timer="cool">'+ic('i-timer')+'Остывание</button>'+
+(r.kind==='rye'?'<button class="btn bl2 mini" type="button" data-timer="rye">'+ic('i-timer')+'Дозревание 2 ч</button>':'')+'</div></div>'+
+pl.notes.map(function(n){return '<div class="nt '+n.k+'">'+ic(n.k==='danger'?'i-warn':n.k==='ok'?'i-check':'i-info')+'<span>'+esc(n.x)+'</span></div>'}).join('');
+foot.innerHTML='<button class="btn bl2 sq'+(S.fav.indexOf(r.id)>=0?' on':'')+'" type="button" data-fav="'+r.id+'" title="В избранное">'+ic('i-star')+'</button>'+
+'<button class="btn bl2 sq" type="button" data-copy="'+r.id+'" title="Скопировать">'+ic('i-copy')+'</button>'+
+(r.custom?'<button class="btn bl2 sq" type="button" data-edit="'+r.id+'" title="Изменить">'+ic('i-edit')+'</button>':'')+
+'<button class="btn bd sq" type="button" data-del="'+r.id+'" title="Удалить">'+ic('i-trash')+'</button>'+
+'<button class="btn bl2" type="button" data-play="'+r.id+'">'+ic('i-play')+'Кнопки</button>'+
+(ing.length?'<button class="btn bs" type="button" data-buy="'+r.id+'">'+ic(S.added.indexOf(r.id)>=0?'i-check':'i-cart')+(S.added.indexOf(r.id)>=0?'В списке':'Купить')+'</button>':'')}
+function openRecipe(id){var r=byId(id);if(!r)return;openId=id;openW=r.d||(r.w&&r.w[0])||null;openC=S.crust;openD=S.delay;
+show('#dw');renderRecipe();$('#dwbody').scrollTop=0;$('#dwx').focus();
+if(r.kind!=='guide'){S.program=r.p;if(openW&&prog(r.p).size)S.weight=openW;save();lcd();renderProgs();renderPass()}}
+
+function renderCart(){$('#pantry').innerHTML=PANTRY.map(function(w){return '<button class="pc" type="button" data-p="'+w+'" aria-pressed="'+(S.pantry.indexOf(w)>=0)+'">'+esc(w)+'</button>'}).join('');
+var items=S.list.slice().sort(function(a,b){return(a.bought?1:0)-(b.bought?1:0)||a.name.localeCompare(b.name,'ru')});
+$('#cartlist').innerHTML=items.length?items.map(function(i){return '<div class="ci'+(i.bought?' bought':'')+'"><input type="checkbox" data-b="'+i.key+'"'+(i.bought?' checked':'')+'>'+
+'<div><b>'+esc(i.name)+'</b>'+(i.amt.length?'<small>'+esc(i.amt.join(' + '))+'</small>':'')+'<small>'+esc(i.src.join(', '))+'</small></div>'+
+'<button class="ib" type="button" data-rm="'+i.key+'" style="border:0;background:none;padding:4px" aria-label="Убрать">'+ic('i-x')+'</button></div>'}).join(''):
+'<p class="empty">Список пуст. Открой рецепт и нажми «Купить» — вода, соль, сахар, дрожжи и масло не попадут в список.</p>';
+$('#cnum').textContent=S.list.filter(function(i){return!i.bought}).length}
+function buy(id){var r=byId(id);if(!r)return;
+if(S.added.indexOf(id)>=0){show('#ct');renderCart();$('#ctx').focus();return}
+var w=(openId===id?openW:null)||r.d,add=0,skip=0;
+ingOf(r,w).forEach(function(x){if(isHome(x[0])){skip++;return}
+var hit=S.list.filter(function(i){return i.name.toLowerCase()===x[0].toLowerCase()})[0];
+if(hit){if(x[1]&&hit.amt.indexOf(x[1])<0)hit.amt.push(x[1]);if(hit.src.indexOf(r.t)<0)hit.src.push(r.t);hit.bought=0}
+else S.list.push({key:'k'+Date.now()+Math.random().toString(36).slice(2,6),name:x[0],amt:x[1]?[x[1]]:[],src:[r.t],bought:0});add++});
+if(S.added.indexOf(id)<0&&ingOf(r,w).length)S.added.push(id);
+save();render();toast(add+' '+plural(add,'позиция','позиции','позиций')+' в списке'+(skip?', домашних пропущено: '+skip:''),'ok');
+var b=$('#cartbtn');b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},360)}
+
+function parseIng(t){return t.split('\n').map(function(l){return l.trim()}).filter(Boolean).map(function(l){var i=l.indexOf(':');return i<0?[l,'']:[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
+function openEditor(id){var r=id?byId(id):null;editId=r?r.id:null;$('#edtitle').textContent=r?'Изменить рецепт':'Свой рецепт';
+$('#ep').innerHTML=P.map(function(p){return '<option value="'+p.n+'">'+p.n+'. '+p.name+'</option>'}).join('');
+$('#et').value=r?r.t:'';$('#ec').value=r&&r.cat==='expert'?'expert':'home';$('#ep').value=String(r?r.p:1);
+$('#ew').value=r&&r.w&&r.w.length?String(r.w[0]):'';$('#ed2').value=r&&r.perish?'no':'ok';
+$('#ei').value=r?ingOf(r,r.d).map(function(x){return x[0]+': '+x[1]}).join('\n'):'';$('#en').value=r?(r.tip||''):'';
+var m=(r&&r.mac)||{};$('#ek').value=m.k==null?'':m.k;$('#ep2').value=m.p==null?'':m.p;$('#ef').value=m.f==null?'':m.f;$('#eu').value=m.c==null?'':m.c;
+show('#ed');preview();$('#et').focus()}
+function preview(){var ing=parseIng($('#ei').value),w=$('#ew').value;
+var draft={t:$('#et').value.trim()||'Новый рецепт',p:+$('#ep').value,kind:'bread',w:w?[+w]:[],d:w?+w:null,ing:{base:ing},perish:$('#ed2').value==='no'};
+var pl=plan(draft,draft.d,0);
+$('#edprev').innerHTML='<h4>'+ic('i-play')+'Предпросмотр: '+pl.cnt+' '+plural(pl.cnt,'нажатие','нажатия','нажатий')+'</h4>'+
+'<p class="sub">Ингредиентов: '+ing.length+' · в список покупок попадёт '+ing.filter(function(x){return!isHome(x[0])}).length+'</p>'+pressHTML(pl)}
+function saveEditor(e){e.preventDefault();var t=$('#et').value.trim(),ing=parseIng($('#ei').value);
+if(!t){toast('Дай рецепту название','danger');$('#et').focus();return}
+if(!ing.length){toast('Добавь хотя бы один ингредиент','danger');$('#ei').focus();return}
+var w=$('#ew').value,nums=[$('#ek').value,$('#ep2').value,$('#ef').value,$('#eu').value].map(function(v){return v===''?null:+v});
+var mac=nums.every(function(v){return v!==null&&!isNaN(v)})?{k:nums[0],p:nums[1],f:nums[2],c:nums[3]}:null;
+var prev=editId?byId(editId):null,cat=prev&&prev.cat==='mine'?'mine':$('#ec').value;
+var rec={id:editId||'c'+Date.now(),custom:1,cat:cat,kind:'bread',t:t,p:+$('#ep').value,w:w?[+w]:[],d:w?+w:null,
+tags:['мой рецепт'],tip:$('#en').value.trim(),perish:$('#ed2').value==='no',ing:{},mac:mac||undefined};
+rec.ing[w||'base']=ing;
+snap('рецепт');var i=-1;S.custom.forEach(function(x,j){if(x.id===rec.id)i=j});
+if(i>=0)S.custom[i]=rec;else S.custom.unshift(rec);
+save();closeAll();render();toast('Рецепт «'+t+'» сохранён','ok',{l:'Отменить',f:function(){undo()}})}
+
+function copy(x,ok){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(function(){toast(ok||'Скопировано','ok')},function(){fallback()})}else fallback();
+function fallback(){var ta=document.createElement('textarea');ta.value=x;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();
+try{document.execCommand('copy');toast(ok||'Скопировано','ok')}catch(e){toast('Не удалось скопировать','danger')}ta.remove()}}
+
+$('#keys').addEventListener('click',function(e){var b=e.target.closest('[data-key]');if(b&&!b.disabled)press(b.dataset.key)});
+$('#play').addEventListener('click',function(){play()});
+$('#reset').addEventListener('click',function(){if(playing)cancel=1;S.program=1;S.weight=900;S.crust='medium';S.delay=0;S.stage=0;S.stageMin=0;running=0;
+$('#pbar').style.width='0%';save();render();log('Пульт сброшен: программа 1, 900 г, средняя корочка')});
+$('#rand').addEventListener('click',function(){var pool=visible().filter(function(r){return r.cat!=='guide'});
+if(!pool.length){toast('Нет рецептов для выбора','warn');return}var r=pool[Math.floor(Math.random()*pool.length)];openRecipe(r.id);toast('Случайный: '+r.t)});
+$('#cool').addEventListener('click',function(){openRecipe('g-cool')});
+$('#hints').addEventListener('change',function(){S.hints=this.checked?1:0;save();lcd()});
+$('#timers').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;
+var t=TM.filter(function(x){return x.id===b.dataset.t})[0],a=b.dataset.a;
+if(a==='go'){t.run=t.run?0:1;if(t.run&&t.left<=0)t.left=t.total;click()}
+if(a==='rs'){t.run=0;t.left=t.total}
+if(a==='m'||a==='p'){var d=a==='p'?300:-300;t.total=Math.max(60,t.total+d);t.left=Math.max(0,Math.min(t.total,t.left+d))}
+renderTimers()});
+$('#progs').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;S.program=+b.dataset.p;
+if(S.program){var p=prog(S.program);if(!p.size)S.weight=900}save();render()});
+$('#chips').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.dataset.c;save();render()});
+$('#q').addEventListener('input',function(){S.q=this.value;save();render()});
+$('#qx').addEventListener('click',function(){S.q='';save();render();$('#q').focus()});
+$('#sort').addEventListener('change',function(){S.sort=this.value;save();render()});
+$('#grid').addEventListener('click',function(e){var o=e.target.closest('[data-open]'),f=e.target.closest('[data-fav]'),b=e.target.closest('[data-buy]');
+if(o)return openRecipe(o.dataset.open);
+if(f){toggleFav(f.dataset.fav);return}
+if(b)return buy(b.dataset.buy)});
+function toggleFav(id){var r=byId(id);if(!r||r.cat==='guide')return;var i=S.fav.indexOf(id);
+if(i>=0)S.fav.splice(i,1);else S.fav.push(id);save();render();toast(i>=0?'Убрано из избранного':'Добавлено в избранное')}
+$('#theme').addEventListener('click',function(){var i=0;THEMES.forEach(function(t,j){if(t[0]===S.theme)i=j});S.theme=THEMES[(i+1)%THEMES.length][0];save();render();toast('Тема: '+THEMES[(i+1)%THEMES.length][1])});
+$('#sound').addEventListener('click',function(){S.sound=S.sound?0:1;save();render();if(S.sound)chime();toast(S.sound?'Звук включён':'Звук выключен')});
+$('#fdown').addEventListener('click',function(){S.font=Math.max(.85,+(S.font-.1).toFixed(2));save();render()});
+$('#fup').addEventListener('click',function(){S.font=Math.min(1.5,+(S.font+.1).toFixed(2));save();render()});
+$('#cartbtn').addEventListener('click',function(){show('#ct');renderCart();$('#ctx').focus()});
+$('#ctx').addEventListener('click',closeAll);$('#dwx').addEventListener('click',closeAll);$('#edx').addEventListener('click',closeAll);
+$('#edcancel').addEventListener('click',closeAll);$('#scrim').addEventListener('click',closeAll);
+$('#add').addEventListener('click',function(){openEditor(null)});
+$('#edform').addEventListener('submit',saveEditor);
+['#et','#ei','#ep','#ew','#ed2'].forEach(function(s){$(s).addEventListener('input',preview);$(s).addEventListener('change',preview)});
+$('#dwbody').addEventListener('click',dwAct);$('#dwfoot').addEventListener('click',dwAct);
+function dwAct(e){var t=e.target.closest('[data-close],[data-timer],[data-play],[data-copy],[data-edit],[data-del],[data-fav],[data-buy],[data-w],[data-c],[data-d]');
+if(!t)return;var r=openId?byId(openId):null;
+if(t.dataset.close)return closeAll();
+if(t.dataset.w){openW=+t.dataset.w;if(prog(r.p).size)S.weight=openW;save();renderRecipe();lcd();click();return}
+if(t.dataset.c){openC=t.dataset.c;S.crust=openC;save();renderRecipe();lcd();click();return}
+if(t.dataset.d){openD=Math.max(0,Math.min(780,openD+ +t.dataset.d));S.delay=openD;save();renderRecipe();lcd();click();return}
+if(t.dataset.timer){startTimer(t.dataset.timer);if(window.innerWidth<=760){closeAll();window.scrollTo({top:0,behavior:'smooth'})}return}
+if(t.dataset.play){var id=t.dataset.play,w=openW;closeAll();window.scrollTo({top:0,behavior:'smooth'});play(byId(id),w);return}
+if(t.dataset.copy){copy(planText(r,plan(r,openW,openD)),'Инструкция скопирована');return}
+if(t.dataset.edit)return openEditor(t.dataset.edit);
+if(t.dataset.del){var name=r.t;snap('удаление');
+if(r.custom)S.custom=S.custom.filter(function(x){return x.id!==r.id});else if(S.hidden.indexOf(r.id)<0)S.hidden.push(r.id);
+S.fav=S.fav.filter(function(x){return x!==r.id});S.added=S.added.filter(function(x){return x!==r.id});
+save();closeAll();render();undoToast('«'+name+'» удалён');return}
+if(t.dataset.fav)return toggleFav(t.dataset.fav);
+if(t.dataset.buy)return buy(t.dataset.buy)}
+$('#pantry').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;var w=b.dataset.p,i=S.pantry.indexOf(w);
+if(i>=0)S.pantry.splice(i,1);else S.pantry.push(w);
+S.list=S.list.filter(function(x){return!isHome(x.name)});save();renderCart();render()});
+$('#cartlist').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;snap('продукт');
+S.list=S.list.filter(function(x){return x.key!==b.dataset.rm});save();renderCart();render();undoToast('Продукт убран')});
+$('#cartlist').addEventListener('change',function(e){var b=e.target.closest('[data-b]');if(!b)return;
+var it=S.list.filter(function(x){return x.key===b.dataset.b})[0];if(it)it.bought=b.checked?1:0;save();renderCart();render()});
+$('#addform').addEventListener('submit',function(e){e.preventDefault();var n=$('#addn').value.trim();if(!n)return;
+var a=$('#adda').value.trim(),hit=S.list.filter(function(x){return x.name.toLowerCase()===n.toLowerCase()})[0];
+if(hit){if(a&&hit.amt.indexOf(a)<0)hit.amt.push(a);hit.bought=0}
+else S.list.push({key:'k'+Date.now(),name:n,amt:a?[a]:[],src:['Вручную'],bought:0});
+$('#addn').value='';$('#adda').value='';save();renderCart();render();toast('Продукт добавлен','ok');$('#addn').focus()});
+$('#ctclear').addEventListener('click',function(){if(!S.list.length)return;snap('очистка');S.list=[];S.added=[];save();renderCart();render();undoToast('Список очищен')});
+$('#ctcopy').addEventListener('click',function(){if(!S.list.length){toast('Список пуст','warn');return}
+var open=S.list.filter(function(i){return!i.bought}),done=S.list.filter(function(i){return i.bought});
+var line=function(i){return '• '+i.name+(i.amt.length?' — '+i.amt.join(' + '):'')};
+copy(['Список покупок:'].concat(open.map(line)).concat(done.length?['','Уже куплено:'].concat(done.map(line)):[]).join('\n'),'Список скопирован')});
+$('#restore').addEventListener('click',function(){S.hidden=[];save();render();toast('Встроенные рецепты вернулись','ok')});
+$('#wipe').addEventListener('click',function(){snap('сброс');var d=def();for(var k in d)S[k]=d[k];save();render();undoToast('Приложение сброшено')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus();$('#q').select()}
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();var l=undo();toast(l?'Отменено: '+l:'Нечего отменять',l?'ok':'')}});
+
+if(!S.program)S.program=1;
+renderTimers();render();log('Пульт готов. Времена программ — с дисплея твоей хлебопечки.');
+setInterval(function(){if(!playing)lcd()},30000);
+if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}
+if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}
+})();
+</script>
 </body>
 </html>
