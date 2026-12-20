@@ -1,4 +1,4 @@
-import { PROGRAMS, prog, CRUSTS, buildPlan, fmtDelay, programMinutes, fmtClock, finishClock, timeKey } from './recipes.js';
+import { prog, CRUSTS, buildPlan, fmtDelay, programMinutes, fmtClock, finishClock, timeKey } from './recipes.js';
 import { get, setting } from './store.js';
 
 const PKEY = 'mbm900:panel';
@@ -15,8 +15,9 @@ const el = {};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[c]));
 const savePanel = () => { try { localStorage.setItem(PKEY, JSON.stringify(panel)); } catch {} };
 const isStageMode = () => [8, 13].includes(prog(panel.program).n);
+const customTimes = () => get().settings.times || {};
 const curKey = () => { const p = prog(panel.program); return timeKey(p.n, p.size ? panel.weight : null, p.size); };
-const curMinutes = () => { const p = prog(panel.program); return programMinutes(p.n, p.size ? panel.weight : null, get().settings.times); };
+const curMinutes = () => { const p = prog(panel.program); return programMinutes(p.n, p.size ? panel.weight : null, customTimes()); };
 
 /* ---------- звук ---------- */
 function tone(freq, dur = .12, type = 'sine', gain = .06, when = 0) {
@@ -40,11 +41,11 @@ export const chime = () => { tone(784, .18, 'sine', .07, 0); tone(988, .18, 'sin
 /* ---------- дисплей ---------- */
 function lcd() {
   const p = prog(panel.program);
-  const st = get().settings;
   const minutes = curMinutes();
   const finish = finishClock(minutes, panel.delay);
 
   el.prog.textContent = p.n;
+  if (el.name) el.name.textContent = p.name;
   el.time.textContent = panel.delay
     ? fmtDelay(panel.delay)
     : (isStageMode() && panel.stageMin ? fmtDelay(panel.stageMin) : fmtClock(minutes));
@@ -75,31 +76,23 @@ function lcd() {
   };
   el.panelRoot.querySelectorAll('[data-key]').forEach(b => { b.disabled = !!dis[b.dataset.key]; });
 
-  el.tProgram.value = String(p.n);
-  el.tProgram.disabled = playing;
-  [...el.tWeight.children].forEach(b => {
-    b.disabled = playing || !p.size;
-    b.setAttribute('aria-pressed', String(+b.dataset.w === panel.weight));
-  });
-  [...el.tCrust.children].forEach(b => {
-    b.disabled = playing || !p.crust;
-    b.setAttribute('aria-pressed', String(b.dataset.c === panel.crust));
-  });
   el.tDelay.value = panel.delay;
   el.tDelay.disabled = playing || !p.delayOk;
   el.tDelayVal.textContent = p.delayOk ? fmtDelay(panel.delay) : 'недоступно';
 
-  el.tProgTime.value = minutes ?? 180;
-  el.tProgTimeVal.textContent = fmtClock(minutes);
-  el.tProgTimeHint.textContent = minutes == null
-    ? 'Для этой программы времени нет в базе — выставь со своего дисплея, оно запомнится.'
-    : (st.times[curKey()] != null
-      ? 'Это твоё значение для данной программы и веса.'
-      : 'Время снято с дисплея твоей хлебопечки. Можно поправить — запомнится.');
+  if (el.tProgTime) {
+    el.tProgTime.value = minutes ?? 180;
+    el.tProgTimeVal.textContent = fmtClock(minutes);
+    el.tProgTimeHint.textContent = minutes == null
+      ? 'Для этой программы времени нет в базе — выставь со своего дисплея, оно запомнится.'
+      : (customTimes()[curKey()] != null
+        ? 'Это твоё значение для данной программы и веса.'
+        : 'Время снято с дисплея твоей хлебопечки. Можно поправить — запомнится.');
+  }
 
   el.target.innerHTML = target
     ? `Цель: <b>${esc(target.recipe.title)}</b> · программа ${prog(target.recipe.program).n}${target.weight ? ' · ' + target.weight + ' г' : ''}`
-    : 'Выбери программу на панели или в списке выше';
+    : 'Программу выбирай кнопкой МЕНЮ или в списке программ ниже';
 
   el.play.innerHTML = playing
     ? '<svg><use href="#i-pause"/></svg>Остановить показ'
@@ -124,8 +117,9 @@ function press(key, { silent = false } = {}) {
     panel.program = panel.program % 13 + 1;
     panel.stage = 0; panel.stageMin = 0;
     const n = prog(panel.program);
-    const m = programMinutes(n.n, n.size ? panel.weight : null, get().settings.times);
+    const m = programMinutes(n.n, n.size ? panel.weight : null, customTimes());
     log(`<b>МЕНЮ</b> → ${n.n}. ${esc(n.name)}${m != null ? ' · ' + fmtClock(m) : ''}`, true);
+    if (!silent && !playing) window.dispatchEvent(new CustomEvent('mbm:program', { detail:n.n }));
   }
   if (key === 'crust') {
     if (!p.crust) { log('КОРОЧКА неактивна в этой программе'); return; }
@@ -231,6 +225,7 @@ export async function play(recipe, weight) {
     chime();
   }
   lcd();
+  window.dispatchEvent(new CustomEvent('mbm:program', { detail:prog(panel.program).n }));
 }
 
 export function setTarget(recipe, weight) {
@@ -313,16 +308,12 @@ export function startTimer(id) {
 /* ---------- инициализация ---------- */
 export function initPanel() {
   Object.assign(el, {
-    lcd:$('#lcd'), ind:$('#lcdInd'), prog:$('#lcdProg'), time:$('#lcdTime'), note:$('#lcdNote'),
-    bar:$('#lcdBar'), log:$('#log'), tools:$('#tools'), target:$('#panelTarget'), play:$('#tPlay'),
-    timers:$('#timers'), tWeight:$('#tWeight'), tCrust:$('#tCrust'), tDelay:$('#tDelay'),
-    tDelayVal:$('#tDelayVal'), tProgram:$('#tProgram'),
+    lcd:$('#lcd'), ind:$('#lcdInd'), prog:$('#lcdProg'), name:$('#lcdName'), time:$('#lcdTime'), note:$('#lcdNote'),
+    bar:$('#lcdBar'), log:$('#log'), target:$('#panelTarget'), play:$('#tPlay'), timers:$('#timers'),
+    tDelay:$('#tDelay'), tDelayVal:$('#tDelayVal'),
     tProgTime:$('#tProgTime'), tProgTimeVal:$('#tProgTimeVal'), tProgTimeHint:$('#tProgTimeHint'),
     panelRoot:$('#lcd').closest('.panel')
   });
-
-  el.tProgram.innerHTML = PROGRAMS.map(p => `<option value="${p.n}">${p.n}. ${p.name}</option>`).join('');
-  el.tProgram.value = String(panel.program);
 
   el.panelRoot.addEventListener('click', e => {
     const b = e.target.closest('[data-key]');
@@ -330,42 +321,21 @@ export function initPanel() {
     press(b.dataset.key);
   });
 
-  el.tProgram.addEventListener('change', () => {
-    panel.program = +el.tProgram.value;
-    panel.stage = 0; panel.stageMin = 0;
-    savePanel(); lcd();
-    const p = prog(panel.program);
-    log(`Программа выбрана вручную: ${p.n}. ${esc(p.name)}`);
-    window.dispatchEvent(new CustomEvent('mbm:program', { detail:p.n }));
-  });
-
-  el.tWeight.addEventListener('click', e => {
-    const b = e.target.closest('[data-w]');
-    if (!b || b.disabled) return;
-    panel.weight = +b.dataset.w; savePanel(); lcd(); clickSound();
-    log(`<b>РАЗМЕР</b> → ${panel.weight} г`, true);
-  });
-
-  el.tCrust.addEventListener('click', e => {
-    const b = e.target.closest('[data-c]');
-    if (!b || b.disabled) return;
-    panel.crust = b.dataset.c; savePanel(); lcd(); clickSound();
-    log(`<b>КОРОЧКА</b> → ${CRUSTS[panel.crust]}`, true);
-  });
-
   const setDelay = v => { panel.delay = Math.max(0, Math.min(780, v)); savePanel(); lcd(); };
   el.tDelay.addEventListener('input', () => setDelay(+el.tDelay.value));
   $('#tDelayMinus').addEventListener('click', () => setDelay(panel.delay - 30));
   $('#tDelayPlus').addEventListener('click', () => setDelay(panel.delay + 30));
 
-  const setProgTime = v => {
-    const val = Math.max(10, Math.min(300, Math.round(v)));
-    setting('times', { ...get().settings.times, [curKey()]: val });
-    lcd();
-  };
-  el.tProgTime.addEventListener('input', () => setProgTime(+el.tProgTime.value));
-  $('#tProgTimeMinus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) - 5));
-  $('#tProgTimePlus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) + 5));
+  if (el.tProgTime) {
+    const setProgTime = v => {
+      const val = Math.max(10, Math.min(300, Math.round(v)));
+      setting('times', { ...customTimes(), [curKey()]: val });
+      lcd();
+    };
+    el.tProgTime.addEventListener('input', () => setProgTime(+el.tProgTime.value));
+    $('#tProgTimeMinus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) - 5));
+    $('#tProgTimePlus').addEventListener('click', () => setProgTime((curMinutes() ?? 180) + 5));
+  }
 
   const s = get().settings;
   const speed = $('#tSpeed'), warm = $('#tWarm'), cool = $('#tCool'), hints = $('#tHints'), theme = $('#tTheme');
@@ -388,6 +358,7 @@ export function initPanel() {
     el.bar.style.width = '0%';
     lcd();
     log('Пульт сброшен: программа 1, 900 г, средняя корочка');
+    window.dispatchEvent(new CustomEvent('mbm:program', { detail:1 }));
   });
   $('#tRandom').addEventListener('click', () => window.dispatchEvent(new CustomEvent('mbm:random')));
   $('#tCopy').addEventListener('click', () => window.dispatchEvent(new CustomEvent('mbm:copyplan')));
@@ -421,7 +392,7 @@ export function initPanel() {
   el.log.style.display = s.hints ? '' : 'none';
   renderTimers();
   lcd();
-  log('Пульт готов. Времена программ — с дисплея твоей хлебопечки.');
+  log('Пульт готов. Программа, размер и корочка — только кнопками, как на приборе.');
   setInterval(tickTimers, 250);
   setInterval(() => { if (!playing) lcd(); }, 30000);
 }

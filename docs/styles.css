@@ -521,3 +521,47 @@ kbd.k-off{opacity:.55; text-decoration:line-through}
   .drawer-foot{flex-wrap:wrap; gap:6px; padding:9px 10px}
   .drawer-foot .btn{flex:1 1 40%; padding:8px 6px; font-size:.74rem}
 }
+/* ===== мобильная версия: одна колонка, только вертикальная прокрутка ===== */
+html, body{overflow-x:hidden; max-width:100%}
+
+@media (max-width:1080px){
+  .rail{position:static; margin:0; padding:0; max-height:none; overflow:visible;
+    background:none; backdrop-filter:none; border-bottom:0}
+  .rail-inner{flex-direction:column; overflow:visible; gap:10px; padding-bottom:0}
+  .panel{flex:none; width:100%}
+  .tools{display:grid; grid-template-columns:1fr 1fr; overflow:visible; gap:8px; padding-bottom:0}
+  .tool{flex:none; min-width:0}
+  .tool-wide,.tool-btns,.tool-check{grid-column:1/-1}
+  .tool-btns{flex-direction:row; flex-wrap:wrap; align-items:center}
+  .timers{display:grid; grid-template-columns:1fr; gap:8px; width:100%; flex:none}
+  .timer{flex:none; width:100%}
+  .progs{flex-wrap:wrap; overflow:visible}
+  .chips{flex-wrap:wrap; overflow:visible}
+  .seg{min-width:0}
+  .seg button{min-width:0; font-size:.66rem; padding:6px 2px}
+  .lcd-note{max-height:none; overflow:visible}
+  .log{display:block; max-height:130px}
+  .hero{grid-template-columns:1fr}
+}
+
+@media (max-width:620px){
+  .panel{width:100%}
+  .tools{grid-template-columns:1fr 1fr}
+  .seg button{font-size:.6rem; padding:5px 2px}
+  .timers{grid-template-columns:1fr}
+  .appbar{gap:6px}
+  .appbar-tools{gap:4px}
+  .ib{padding:6px 7px}
+  .brand-txt b{font-size:.9rem}
+  .prog-btn{padding:6px 8px; font-size:.7rem}
+  .chip{padding:6px 10px; font-size:.72rem}
+}
+/* ===== дисплей: номер · название · время ===== */
+.lcd-main .lcd-name{flex:1; min-width:0; font-size:.72rem; font-weight:700; letter-spacing:.02em;
+  text-transform:uppercase; opacity:.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lcd-main .lcd-time{flex:none}
+.lcd-main .lcd-prog{flex:none}
+@media (max-width:620px){
+  .lcd-main{gap:8px}
+  .lcd-main .lcd-name{font-size:.64rem}
+}
